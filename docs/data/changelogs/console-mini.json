@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.0.0",
+    "date": "2026-11-30",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "New Features\n\n- Console Mini is now free to download with a 30-day free trial on iPhone, iPad, and Mac, with no payment card required and no automatic charge when the trial ends.\n- Choose flexible Monthly, 6-Month, Yearly, or one-time Lifetime plans across iPhone, iPad, and Mac; existing paid users automatically keep permanent full access.\n- View your license status, manage subscriptions, or restore purchases from the app or directly from the Safari extension popup.\n\nSystem Requirements\n\n- Minimum supported versions are now iOS 16 and macOS 13."
+  },
+  {
     "version": "1.6.0",
     "date": "2026-11-01",
     "platforms": [
