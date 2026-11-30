@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.0.0",
+    "date": "2026-11-27",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "New Features\n\n- Aestate is now free to download with a 30-day free trial across iPhone, iPad, Mac, and Apple TV, with no payment card required and no automatic charge when the trial ends.\n- Choose flexible Monthly, 6-Month, Yearly, or one-time Lifetime plans across all supported Apple devices; existing paid users automatically keep permanent full access.\n\nSystem Requirements\n\n- Minimum supported versions are now iOS 16, macOS 13, and tvOS 17."
+  },
+  {
     "version": "1.7.3",
     "date": "2026-11-06",
     "platforms": [
