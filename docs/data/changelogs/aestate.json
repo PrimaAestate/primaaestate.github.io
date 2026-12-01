@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.0.1",
+    "date": "2026-12-01",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "Performance Improvements\n\n- Optimize DNS resolution: reduce CPU usage by ~12.7% for fresh lookups and ~8.5% for Fake-IP queries, with ~61% and ~45% fewer memory allocations respectively.\n- Reduce app download size on iOS, tvOS, and macOS.\n\nBug Fixes\n\n- macOS: Improve local DNS port 53 compatibility without conflicting with other local DNS services.\n\nNew Features\n\n- iOS and macOS: Add a Rate button in Settings to review Aestate on the App Store."
+  },
+  {
     "version": "2.0.0",
     "date": "2026-11-27",
     "platforms": [
