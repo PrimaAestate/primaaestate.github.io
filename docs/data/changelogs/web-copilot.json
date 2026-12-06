@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.4.0",
+    "date": "2026-12-06",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Pick page elements right from the in-page chat composer to attach them to a message, including elements inside same-origin iframes and open Shadow DOM\n- Preview highlighted elements before confirming on iPhone and iPad with full-page scrolling, and hover over attached element labels on Mac to highlight the original element on the page\n- Added an App Store review link to the app footer\n\nBug Fixes\n\n- Refreshed the Safari extension model catalog automatically and improved model selection sync between the main app and extension\n- Kept desktop toolbar popover width consistent so long labels do not widen the popup"
+  },
+  {
     "version": "1.3.3",
     "date": "2026-11-16",
     "platforms": [
