@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.1.0",
+    "date": "2026-12-08",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "New Features\n\n- Search, add, and edit Local Storage, Session Storage, and cookies. Check cookie attributes and confirm before clearing site data.\n- Filter network requests by method or HTTP status, preview error responses, and replay supported requests.\n- Search the DOM by selector or text, inspect CSS styles, and undo node deletions.\n- Format minified source files and trace errors back to the original code with improved source maps.\n- Search inside Console objects and reference inspected elements with $0.\n\nImprovements\n\n- Improved element picking, panel sizing, and touch interactions on iPhone and iPad.\n- Refined the placement of JSON preview controls and improved license status refresh."
+  },
+  {
     "version": "2.0.0",
     "date": "2026-11-30",
     "platforms": [
