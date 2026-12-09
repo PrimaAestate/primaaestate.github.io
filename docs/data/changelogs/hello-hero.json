@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.6.0",
+    "date": "2026-12-09",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Features\n\n- Browse scenarios on the home screen through three levels of bubbles: categories, topics, and characters.\n- Start scenes with more than one character.\n- See the app version and open rating and feedback from Settings.\n- The interface and scenario catalog are now available in more languages."
+  },
+  {
     "version": "1.5.0",
     "date": "2026-11-16",
     "platforms": [
