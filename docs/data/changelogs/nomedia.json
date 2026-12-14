@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.0.1",
+    "date": "2026-12-14",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Bug Fixes\n\n- Refresh license status more reliably when you return to the app after buying, restoring, or verifying a purchase.\n- Show a recovery banner on the home screen when purchase verification is incomplete, so you can retry right away.\n- Improve first-launch and previous paid-version verification when the App Store is slow or briefly unavailable."
+  },
+  {
     "version": "2.0.0",
     "date": "2026-12-03",
     "platforms": [
