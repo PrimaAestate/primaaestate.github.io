@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.0.2",
+    "date": "2026-12-14",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "Bug Fixes\n\n- Fix first-time connection failures when the default routing rule file could not be downloaded. Aestate now includes a built-in copy of the default rules, so the first connection and configuration export work even before the file is downloaded.\n- Update the data source for the default direct-connection IP rules.\n- If your App Store purchases can't be verified on first launch, the home screen and the License page now offer Verify Again. Trial and purchase options appear only after verification succeeds."
+  },
+  {
     "version": "2.0.1",
     "date": "2026-12-01",
     "platforms": [
