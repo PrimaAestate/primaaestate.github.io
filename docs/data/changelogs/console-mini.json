@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.1.1",
+    "date": "2026-12-14",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Bug Fixes\n\n- Refresh license status more reliably when you return to the app, and show a recovery prompt on the home screen when purchase verification needs attention.\n- After you unlock or restore purchases in the app, the Safari extension updates access status more promptly.\n- Improve purchase verification and restore reliability, including first launch and offline cases."
+  },
+  {
     "version": "2.1.0",
     "date": "2026-12-08",
     "platforms": [
