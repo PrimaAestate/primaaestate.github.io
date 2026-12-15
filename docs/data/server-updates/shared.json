@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-15",
+    "version": "v0.1.6",
+    "apps": [
+      "hello-hero",
+      "web-copilot"
+    ],
+    "notes": "Features\n\n- All chat models now use Gemini 4: Gemini 4 Hydrogen is now the default model (2× reference multiplier), alongside Gemini 4 Neon (3×) and Gemini 4 Carbon (5×).\n- Chat token deductions are lower across all Gemini 4 tiers: server reference multipliers change from 5× to 2× for Hydrogen, 11× to 3× for Neon, and 13× to 5× for Carbon. Actual deductions continue to price uncached input, cache reads, and output (including thinking) separately.\n- Gemini 3.5 Flash-Lite and Gemini 3.8 Flash are no longer listed in the chat catalog. Older app versions that still request them are automatically served by Gemini 4 Hydrogen (2×) without requiring an app update, with minimal thinking mapped to Hydrogen's low level.\n- Existing credit balances and in-app purchase credit pack amounts are unchanged.",
+    "extras": {
+      "hello-hero": "- Voice-reply (TTS) routing and rates are unchanged (Gemini 3.8 Flash-Lite TTS at 4× and Gemini 3.8 Flash TTS at 6×; standard rates from January 1, 2027 at 08:00 China Standard Time (UTC+8) remain 8× and 11×)."
+    }
+  },
+  {
     "date": "2026-11-19",
     "version": "v0.1.5",
     "apps": [
