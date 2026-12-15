@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.4.1",
+    "date": "2026-12-15",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Exclude individual websites when the sidebar is enabled globally, and delete individual chat sessions directly from the sidebar\n- Copy assistant replies or code blocks, retry failed messages, and regenerate the latest reply with compact hover actions\n- Undo page changes locally with one tap in the sidebar without using extra tokens\n- Open external links in assistant replies in a new tab\n\nBug Fixes\n\n- Improved chat session storage and multi-tab synchronization to prevent message conflicts, stale history after clearing, and duplicate replies\n- Faster webpage loading and read-only page inspections by lazy-loading sidebar scripts and skipping unnecessary settle delays\n- Fixed repeated undo on the same element and preserved attached page elements when retrying or regenerating replies"
+  },
+  {
     "version": "1.4.0",
     "date": "2026-12-06",
     "platforms": [
