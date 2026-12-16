@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-16",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Upgraded Page Agent with paginated long-text reading, rich-text editing, visible dropdown label matching, hover and keyboard controls, and inner container scrolling\n- Added quick prompt chips, slash commands (/summary, /translate, /undo, /new, /clear, /presets, /save-preset), custom shortcut presets, webpage text selection attachments, and keyboard shortcuts\n- Added multi-element picking, read-only cross-tab page reading, live streaming replies with automatic reconnection, and an inline token balance indicator\n- Redesigned the sidebar and popup with a translucent full-bleed scroll layout, floating presets manager, foldable long user messages, and enhanced Markdown tables and typography\n\nBug Fixes\n\n- Improved stream cancellation, session switching, and sidebar remount recovery so active replies and stop controls stay in sync without duplicate requests\n- Hardened keyboard shortcut focus checks across frames, slash-command autocomplete safety, and cross-tab element ID isolation\n- Refined compact and mobile layouts to prevent overlap between the input area, bottom controls, balance badge, and header"
+  },
+  {
     "version": "1.4.1",
     "date": "2026-12-15",
     "platforms": [
