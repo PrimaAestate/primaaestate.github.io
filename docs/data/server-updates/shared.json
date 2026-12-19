@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-19",
+    "version": "v0.1.7",
+    "apps": [
+      "hello-hero",
+      "web-copilot"
+    ],
+    "notes": "Features\n\n- Gemini Helium replaces Gemini 4 Hydrogen as the default chat model. Its 2× reference multiplier and pricing are unchanged, and it now offers thinking levels from minimal to extra-high.\n- The default thinking level is now medium (previously high) for Gemini Helium and Gemini 4 Neon; Gemini 4 Carbon stays at medium.\n- Older app versions that still request Gemini 4 Hydrogen are automatically served by Gemini Helium (2×) without requiring an app update.\n- Existing credit balances and in-app purchase credit pack amounts are unchanged."
+  },
+  {
     "date": "2026-12-15",
     "version": "v0.1.6",
     "apps": [
