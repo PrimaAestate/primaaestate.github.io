@@ -114,13 +114,21 @@ test('/updates lists each shared server row once and keeps per-app extras', () =
   const files = {
     'hello-hero': readJSON('docs/data/changelogs/hello-hero.json'),
     'web-copilot': readJSON('docs/data/changelogs/web-copilot.json'),
+    'cashier-desk': readJSON('docs/data/changelogs/cashier-desk.json'),
   };
   const feed = updatesFeed(files, shared);
   const servers = feed.filter(r => r.kind === 'server');
+  const sharedByKey = new Map(shared.map(r => [`server:${r.date}:${r.version || ''}`, r]));
   assert.deepEqual(servers.slice(-3).map(r => r.date), ['2026-11-13', '2026-11-11', '2026-11-10']);
+  assert.equal(servers.length, shared.length);
   for (const row of servers) {
-    assert.deepEqual(row.apps, ['hello-hero', 'web-copilot']);
+    assert.ok(row.apps.length > 0);
+    assert.ok(row.apps.every(slug => Boolean(APP_NAMES[slug])));
+    assert.deepEqual(row.apps, sharedByKey.get(row.key).apps);
     assert.equal(feed.filter(r => r.key === row.key).length, 1);
+  }
+  for (const row of servers.slice(-3)) {
+    assert.deepEqual(row.apps, ['hello-hero', 'web-copilot']);
   }
   const priced = entryNotesWithExtras(servers.find(r => r.date === '2026-11-10'));
   assert.match(priced, /Voice-reply pricing has increased/);
@@ -205,7 +213,7 @@ test('app release upserts preserve separate server history without any dispatch 
 test('all current website language/config and both existing renderers include the shared server path', () => {
   const cfg = fs.readFileSync(path.join(root, 'docs/.vitepress/config.ts'), 'utf8');
   assert.match(cfg, /lang: 'en-US'/); assert.doesNotMatch(cfg, /locales\s*:/);
-  for (const slug of ['hello-hero', 'web-copilot']) {
+  for (const slug of ['hello-hero', 'web-copilot', 'cashier-desk']) {
     const page = fs.readFileSync(path.join(root, `docs/apps/${slug}.md`), 'utf8');
     assert.ok(page.includes(`../data/server-updates/shared.json`));
     assert.ok(page.includes(':shared-items="sharedServerUpdates"'));
