@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-22",
+    "version": "v0.1.8",
+    "apps": [
+      "hello-hero",
+      "web-copilot",
+      "cashier-desk"
+    ],
+    "notes": "Performance\n\n- Streamlined pre-request token checks for normal text and image requests with sufficient balance, reducing response latency while preserving exact usage-based credit settlement.\n- Existing chat and voice models, credit balances, and in-app purchase credit pack amounts are unchanged.",
+    "extras": {
+      "cashier-desk": "Features\n\n- Added AI dish photo generation and retouching powered by Gemini Nano Banana 3 (6× reference multiplier; uncached input, cache reads, and image output priced separately).\n- Optimized generated image delivery for faster menu photo downloads.\n- Enabled standard 1M, 5M, and 10M consumable token packs alongside a starter free balance."
+    }
+  },
+  {
     "date": "2026-12-19",
     "version": "v0.1.7",
     "apps": [
