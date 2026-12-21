@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.0.0",
+    "date": "2026-12-21",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Features\n\n- Rebuilt as a native iOS and iPadOS app with SwiftUI, SwiftData, and Swift Charts.\n- Adaptive POS layout with iPad split-screen ordering, iPhone quick checkout bar, and Face ID-locked Customer/Merchant modes.\n- New live kitchen queue with order numbers, tap-to-check items, quick notes, order editing, and refunds.\n- Nearby multi-device sync to pair a host POS with Kitchen Displays or iPad Ordering Kiosks.\n- Added 58mm Bluetooth ESC/POS thermal receipt printing, custom categories, live stock tracking, and AI dish photo studio.\n- Cost, daily expense, and net profit ledger with revenue charts and one-tap CSV export."
+  },
+  {
     "version": "1.0.8",
     "date": "2025-10-29",
     "platforms": [
