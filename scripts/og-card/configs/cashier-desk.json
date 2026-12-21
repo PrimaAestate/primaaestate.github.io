@@ -1,0 +1,10 @@
+{
+  "name": "Cashier Desk",
+  "headline": "Tap to order.<br>Check out fast.",
+  "sub": "Offline POS & kitchen queue for iPad and iPhone.",
+  "bg": "linear-gradient(135deg,#38a169 0%,#267d53 55%,#18573a 100%)",
+  "icon": "docs/public/img/apps/cashier-desk/icon.png",
+  "screen": "scripts/og-card/screens/cashier-desk.png",
+  "skip_top_pt": 0,
+  "out": "docs/public/img/apps/cashier-desk/og.jpg"
+}

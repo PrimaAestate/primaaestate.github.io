@@ -13,7 +13,7 @@ Source of [www.primaaestate.cloud](https://www.primaaestate.cloud): lightweight 
 | [Console Mini](https://www.primaaestate.cloud/apps/console-mini) | A mini web development tool for macOS and iOS Safari. | [App Store](https://apps.apple.com/us/app/console-mini/id6744146152) |
 | [URL Editor Portable](https://www.primaaestate.cloud/apps/url-editor-portable) | Easily view and edit every part of a URL: protocol, host, port, path and parameters. | [App Store](https://apps.apple.com/us/app/url-editor-portable/id6740315748) |
 | [JSON Tree](https://www.primaaestate.cloud/apps/json-tree) | A lightweight, blazing-fast JSON tree previewer with no external dependencies. | [App Store](https://apps.apple.com/us/app/json-tree/id6702017445) |
-| [Cashier Desk](https://www.primaaestate.cloud/apps/cashier-desk) | A fully offline order calculator with product, order and statistics management. | [App Store](https://apps.apple.com/us/app/cashier-desk/id6478970861) |
+| [Cashier Desk](https://www.primaaestate.cloud/apps/cashier-desk) | A fast, offline-first POS, ordering kiosk, and kitchen queue app for iPad and iPhone. | [App Store](https://apps.apple.com/us/app/cashier-desk/id6478970861) |
 
 Open-source projects are listed on [yujinpan.github.io](https://yujinpan.github.io/#vue-components).
 

@@ -41,7 +41,7 @@ Lightweight apps for Mac, iPhone, iPad and Safari.
   </a>
   <a class="app-card" href="/apps/cashier-desk">
     <img src="/img/apps/cashier-desk/icon.png" alt="Cashier Desk" />
-    <div><strong>Cashier Desk</strong><span>A fully offline order calculator with product, order and statistics management.</span></div>
+    <div><strong>Cashier Desk</strong><span>A fast, offline-first POS, ordering kiosk, and kitchen queue app for iPad and iPhone.</span></div>
   </a>
 </div>
 
