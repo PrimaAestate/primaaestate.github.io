@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-21",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Updates\n\n- Redesigned editor: core URL fields are shown first with an expandable More toggle, single-line monospace cells with a floating cell editor, per-row copy buttons, and visual indicators for unsaved edits.\n- Smarter parameter controls: toggle individual parameters on or off with checkboxes, edit hash parameters in SPA URLs, and strip common tracking parameters in one tap.\n- Raw and Decoded view toggle to read and edit percent-encoded URLs effortlessly, plus Open in New Tab and Back buttons in the top bar.\n- Upgraded History: pin favorite URLs, filter with instant search, copy or apply saved URLs in one tap, and sync pinned URLs and preferences via iCloud.\n- Added a Rate link in the popup footer and the app setup guide."
+  },
+  {
     "version": "1.2.0",
     "date": "2026-11-01",
     "platforms": [
