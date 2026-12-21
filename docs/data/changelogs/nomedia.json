@@ -1,5 +1,23 @@
 [
   {
+    "version": "2.0.1",
+    "date": "2026-12-14",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Bug Fixes\n\n- Refresh license status more reliably when you return to the app after buying, restoring, or verifying a purchase.\n- Show a recovery banner on the home screen when purchase verification is incomplete, so you can retry right away.\n- Improve first-launch and previous paid-version verification when the App Store is slow or briefly unavailable."
+  },
+  {
+    "version": "2.0.0",
+    "date": "2026-12-03",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "New Features\n\n- NoMedia is now free to download with a 30-day free trial on iPhone, iPad, and Mac, with no payment card required and no automatic charge when the trial ends.\n- Unlock permanent full access across iPhone, iPad, and Mac with a one-time Lifetime purchase — no subscription required. Existing paid users automatically keep permanent full access.\n- View your license status, restore purchases, or rate the app directly from NoMedia or the Safari extension popup.\n\nSystem Requirements\n\n- Minimum supported versions are now iOS 16 and macOS 13."
+  },
+  {
     "version": "1.2.10",
     "date": "2026-11-16",
     "platforms": [

@@ -1,5 +1,32 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-16",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Upgraded Page Agent with paginated long-text reading, rich-text editing, visible dropdown label matching, hover and keyboard controls, and inner container scrolling\n- Added quick prompt chips, slash commands (/summary, /translate, /undo, /new, /clear, /presets, /save-preset), custom shortcut presets, webpage text selection attachments, and keyboard shortcuts\n- Added multi-element picking, read-only cross-tab page reading, live streaming replies with automatic reconnection, and an inline token balance indicator\n- Redesigned the sidebar and popup with a translucent full-bleed scroll layout, floating presets manager, foldable long user messages, and enhanced Markdown tables and typography\n\nBug Fixes\n\n- Improved stream cancellation, session switching, and sidebar remount recovery so active replies and stop controls stay in sync without duplicate requests\n- Hardened keyboard shortcut focus checks across frames, slash-command autocomplete safety, and cross-tab element ID isolation\n- Refined compact and mobile layouts to prevent overlap between the input area, bottom controls, balance badge, and header"
+  },
+  {
+    "version": "1.4.1",
+    "date": "2026-12-15",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Exclude individual websites when the sidebar is enabled globally, and delete individual chat sessions directly from the sidebar\n- Copy assistant replies or code blocks, retry failed messages, and regenerate the latest reply with compact hover actions\n- Undo page changes locally with one tap in the sidebar without using extra tokens\n- Open external links in assistant replies in a new tab\n\nBug Fixes\n\n- Improved chat session storage and multi-tab synchronization to prevent message conflicts, stale history after clearing, and duplicate replies\n- Faster webpage loading and read-only page inspections by lazy-loading sidebar scripts and skipping unnecessary settle delays\n- Fixed repeated undo on the same element and preserved attached page elements when retrying or regenerating replies"
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-12-06",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Pick page elements right from the in-page chat composer to attach them to a message, including elements inside same-origin iframes and open Shadow DOM\n- Preview highlighted elements before confirming on iPhone and iPad with full-page scrolling, and hover over attached element labels on Mac to highlight the original element on the page\n- Added an App Store review link to the app footer\n\nBug Fixes\n\n- Refreshed the Safari extension model catalog automatically and improved model selection sync between the main app and extension\n- Kept desktop toolbar popover width consistent so long labels do not widen the popup"
+  },
+  {
     "version": "1.3.3",
     "date": "2026-11-16",
     "platforms": [

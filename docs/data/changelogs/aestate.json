@@ -1,5 +1,35 @@
 [
   {
+    "version": "2.0.2",
+    "date": "2026-12-14",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "Bug Fixes\n\n- Fix first-time connection failures when the default routing rule file could not be downloaded. Aestate now includes a built-in copy of the default rules, so the first connection and configuration export work even before the file is downloaded.\n- Update the data source for the default direct-connection IP rules.\n- If your App Store purchases can't be verified on first launch, the home screen and the License page now offer Verify Again. Trial and purchase options appear only after verification succeeds."
+  },
+  {
+    "version": "2.0.1",
+    "date": "2026-12-01",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "Performance Improvements\n\n- Optimize DNS resolution: reduce CPU usage by ~12.7% for fresh lookups and ~8.5% for Fake-IP queries, with ~61% and ~45% fewer memory allocations respectively.\n- Reduce app download size on iOS, tvOS, and macOS.\n\nBug Fixes\n\n- macOS: Improve local DNS port 53 compatibility without conflicting with other local DNS services.\n\nNew Features\n\n- iOS and macOS: Add a Rate button in Settings to review Aestate on the App Store."
+  },
+  {
+    "version": "2.0.0",
+    "date": "2026-11-27",
+    "platforms": [
+      "iOS",
+      "macOS",
+      "tvOS"
+    ],
+    "notes": "New Features\n\n- Aestate is now free to download with a 30-day free trial across iPhone, iPad, Mac, and Apple TV, with no payment card required and no automatic charge when the trial ends.\n- Choose flexible Monthly, 6-Month, Yearly, or one-time Lifetime plans across all supported Apple devices; existing paid users automatically keep permanent full access.\n\nSystem Requirements\n\n- Minimum supported versions are now iOS 16, macOS 13, and tvOS 17."
+  },
+  {
     "version": "1.7.3",
     "date": "2026-11-06",
     "platforms": [

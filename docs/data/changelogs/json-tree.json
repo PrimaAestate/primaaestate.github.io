@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.2.8",
+    "date": "2026-12-09",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Features\n\n- Find text in JSON and jump between matches.\n- Copy values on individual rows, not only on objects and arrays.\n- Added a Rate link in the setup guide that opens the App Store review page."
+  },
+  {
     "version": "1.2.7",
     "date": "2026-11-16",
     "platforms": [
