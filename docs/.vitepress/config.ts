@@ -60,6 +60,7 @@ export default defineConfig({
       { text: 'Contact Us', link: 'mailto:support@primaaestate.cloud' },
       { text: 'Feedback', link: '/Feedback' },
       { text: 'Privacy Policy', link: '/PrivacyPolicy' },
+      { text: 'Terms of Service', link: '/TermsOfService' },
     ],
     socialLinks: [
       {
