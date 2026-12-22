@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.7.1",
+    "date": "2026-12-22",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Improvements & Bug Fixes\n\n- Improved live voice call audio quality with hardware echo cancellation, smoother call startup, and adaptive buffering for fewer audio dropouts.\n- Upgraded to 40 character voices with faster audio streaming and more reliable automatic reconnection on unstable networks.\n- Refined home screen spacing and redesigned live call subtitles as clean, fade-masked text for easier reading."
+  },
+  {
     "version": "1.7.0",
     "date": "2026-12-22",
     "platforms": [
