@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.7.0",
+    "date": "2026-12-22",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Features\n\n- Make real-time 1-on-1 voice calls with your character directly from the chat screen or home screen voice mode, with instant interruption and background audio continuity.\n- Follow along with collapsible live subtitles, type messages mid-call, and review archived call transcripts right inside your chat history.\n- Enjoy richer character voices with 30 prebuilt voices, expressive delivery styles, fluid audio waveforms, and call sound cues.\n- Refined the hold-to-talk voice recording button and localized the live call interface across all supported languages."
+  },
+  {
     "version": "1.6.0",
     "date": "2026-12-09",
     "platforms": [
