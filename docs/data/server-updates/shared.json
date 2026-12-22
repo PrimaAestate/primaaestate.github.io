@@ -13,6 +13,14 @@
     }
   },
   {
+    "date": "2026-12-22",
+    "version": "v0.2.0",
+    "apps": [
+      "hello-hero"
+    ],
+    "notes": "Features\n\n- Added real-time 1-on-1 voice call support powered by Gemini Live 1 (4× reference multiplier; text input 0.5×, text output and thinking 3×, audio input 2×, audio output 8× on the same $1.50 per 1M credits baseline as Gemini 4 text chat).\n- Existing text chat models, TTS voices, credit balances, and in-app purchase credit pack amounts are unchanged."
+  },
+  {
     "date": "2026-12-19",
     "version": "v0.1.7",
     "apps": [
