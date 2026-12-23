@@ -5,7 +5,7 @@ description: Privacy Policy for Prima Aestate LLC websites, apps, and AI-powered
 
 # Privacy Policy
 
-**Last Updated: December 21, 2026**
+**Last Updated: December 23, 2026**
 
 This Privacy Policy describes how **Prima Aestate LLC** ("Prima Aestate," "we," "us," or "our") handles information when you use our website (`https://www.primaaestate.cloud`) and our software applications across iOS, iPadOS, macOS, tvOS, and Safari extensions (collectively, the "Services"), including **Hello, Hero**, **Web Copilot**, **Cashier Desk**, **HelloRPG**, **Aestate**, **NoMedia**, **Console Mini**, **URL Editor Portable**, and **JSON Tree**.
 
@@ -20,25 +20,34 @@ Unless you voluntarily email us for support, we do not ask for or collect your n
 Certain Services—including **Hello, Hero**, **Web Copilot**, **Cashier Desk**, and **HelloRPG**—offer optional artificial intelligence ("AI") features.
 
 ### What Is Transmitted When You Use AI Features
-When you actively invoke an AI feature, the content needed to fulfill your request is transmitted over an encrypted connection (TLS/HTTPS or WSS) through our cloud relay servers hosted in the United States to **Google LLC (Google Gemini API)** for processing:
+When you actively invoke an AI feature, the content needed to fulfill your request is transmitted over an encrypted connection (TLS/HTTPS or WSS) through our regional cloud relay servers to the applicable third-party AI model provider for your App Store region:
 
-- **Hello, Hero**: Text prompts, selected or custom character descriptions, conversation context, text-to-speech inputs, and real-time voice audio streams during voice calls.
-- **Web Copilot**: Your dialogue prompts and the text or structural content of the active webpage you explicitly choose to analyze or interact with in Safari. Web Copilot does not silently scrape pages in the background without your action.
-- **Cashier Desk**: Text prompts and menu/item descriptions you submit for AI assistance or AI image generation. Please avoid including sensitive customer personal data in AI prompts.
+- **Outside China Mainland (Global)**: Routed through our relay servers hosted in the United States to **Google LLC (Google Gemini API)**.
+- **China Mainland**: Routed through our relay servers hosted in China Mainland to **Alibaba Cloud (Model Studio / Tongyi Qianwen, Qwen)** (CAC Algorithm Filing No.: `网信算备330110507206401230035号`).
+
+The content transmitted per app includes:
+
+- **Hello, Hero**: Text prompts, voice message audio inputs, selected or custom character descriptions, conversation context, text-to-speech inputs, and real-time voice audio streams during voice calls.
+- **Web Copilot**: Your dialogue prompts, user-triggered webpage screenshots, and the text or structural content of the active webpage you explicitly choose to analyze or interact with in Safari. Web Copilot does not silently scrape or capture pages in the background without your action.
+- **Cashier Desk**: Text prompts, menu/item descriptions, and optional dish reference photos you submit for AI assistance or AI image generation. Please avoid including sensitive customer personal data in AI prompts.
 - **HelloRPG**: In-game dialogue prompts when AI chat features are enabled.
 
 ### No Server-Side Content Logging
 Our relay servers are engineered to avoid logging user content. We strip response bodies from platform logs and **do not store** your chat messages, voice audio, webpage contents, or AI-generated outputs in our databases or operational logs.
 
-### Google Gemini API Data Handling
-Content sent to Google Gemini API is processed by Google LLC to generate responses. Google's processing is governed by the [Google Privacy Policy](https://policies.google.com/privacy) and the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms). We access Gemini through commercial/paid API configurations. Please avoid submitting passwords, financial credentials, government IDs, medical records, or confidential third-party information to any AI feature.
+### Third-Party AI Provider Data Handling
+- **Google Gemini API (Global)**: Content sent to Google Gemini API is processed by Google LLC under the [Google Privacy Policy](https://policies.google.com/privacy) and the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) via commercial/paid API configurations.
+- **Alibaba Cloud Model Studio / Qwen (China Mainland)**: Content sent to Alibaba Cloud Model Studio (DashScope) is processed within China Mainland by Alibaba Cloud under the [Alibaba Cloud Privacy Policy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy), [Alibaba Cloud Model Studio Related Agreements](https://www.alibabacloud.com/help/en/model-studio/related-agreements), and applicable PRC generative AI regulations.
+
+Please avoid submitting passwords, financial credentials, government IDs, medical records, or confidential third-party information to any AI feature.
 
 ## 3. App Integrity, Usage Credits, and In-App Purchases
 
 To protect our AI relay from abuse and manage purchased usage credits without requiring user accounts, our backend stores limited technical and billing records:
 
 - **Device Integrity & Anonymous Identifiers**: Apple App Attest / App Transaction verification data and an anonymous, app-scoped installation or account hash.
-- **Purchase & Credit Ledger**: Apple App Store transaction identifiers, product IDs, credit balances, usage deductions, and anti-fraud restriction flags. All payment processing is handled exclusively by Apple; we never receive or store your payment card details.
+- **Regional Routing & Storefront Detection**: Our apps read your Apple App Store storefront via StoreKit (and, only on initial launch if StoreKit has not yet returned a storefront, your device's system region setting) strictly to route AI requests to the appropriate regional relay (China Mainland vs. Global). We do not use this signal for advertising or cross-app tracking.
+- **Purchase & Credit Ledger**: Apple App Store transaction identifiers, product IDs, credit balances, usage deductions, and anti-fraud restriction flags. China Mainland and Global credit ledgers are stored independently and are not shared or transferred across regions. All payment processing is handled exclusively by Apple; we never receive or store your payment card details.
 - **Minimal Operational Logs**: One-line diagnostic records containing only the API route, HTTP status code, latency, app identifier, a one-way SHA-256 hash of the installation reference, and error code—without IP addresses, request headers, or user content.
 
 ## 4. Website Analytics
@@ -57,7 +66,7 @@ If you contact us at [support@primaaestate.cloud](mailto:support@primaaestate.cl
 
 ## 7. International Data Transfers
 
-Our relay servers and Google's AI infrastructure may process data in the United States and other jurisdictions outside your country of residence. Where required by applicable law, we rely on appropriate safeguards and contractual terms with our service providers.
+For users outside China Mainland, our relay servers and Google's AI infrastructure may process data in the United States and other jurisdictions outside your country of residence. For users in China Mainland, AI inference requests are routed to our China Mainland relay and Alibaba Cloud's domestic infrastructure. Where required by applicable law, we rely on appropriate safeguards and contractual terms with our service providers.
 
 ## 8. Your Privacy Rights
 
@@ -77,4 +86,4 @@ We may update this Privacy Policy from time to time to reflect changes in our Se
 Email: [support@primaaestate.cloud](mailto:support@primaaestate.cloud)  
 Website: [https://www.primaaestate.cloud](https://www.primaaestate.cloud)
 
-*Change history: Released April 8, 2025. Updated December 21, 2026 to detail AI processing, third-party services, billing records, and website analytics.*
+*Change history: Released April 8, 2025. Updated December 21, 2026 to detail AI processing, third-party services, billing records, and website analytics. Updated December 23, 2026 to document regional China Mainland AI routing via Alibaba Cloud Model Studio (Qwen).*
