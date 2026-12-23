@@ -23,7 +23,7 @@ Certain Services—including **Hello, Hero**, **Web Copilot**, **Cashier Desk**,
 When you actively invoke an AI feature, the content needed to fulfill your request is transmitted over an encrypted connection (TLS/HTTPS or WSS) through our regional cloud relay servers to the applicable third-party AI model provider for your App Store region:
 
 - **Outside China Mainland (Global)**: Routed through our relay servers hosted in the United States to **Google LLC (Google Gemini API)**.
-- **China Mainland**: Routed through our relay servers hosted in China Mainland to **Alibaba Cloud (Model Studio / Tongyi Qianwen, Qwen)** (CAC Algorithm Filing No.: `网信算备330110507206401230035号`).
+- **China Mainland**: Routed through our relay servers hosted in China Mainland to **Alibaba Cloud Model Studio — Tongyi Qianwen (通义千问大模型 / Qwen)** (LLM Filing Number: `ZheJiang-TongYiQianWen-20230901`).
 
 The content transmitted per app includes:
 
@@ -37,7 +37,7 @@ Our relay servers are engineered to avoid logging user content. We strip respons
 
 ### Third-Party AI Provider Data Handling
 - **Google Gemini API (Global)**: Content sent to Google Gemini API is processed by Google LLC under the [Google Privacy Policy](https://policies.google.com/privacy) and the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) via commercial/paid API configurations.
-- **Alibaba Cloud Model Studio / Qwen (China Mainland)**: Content sent to Alibaba Cloud Model Studio (DashScope) is processed within China Mainland by Alibaba Cloud under the [Alibaba Cloud Privacy Policy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy), [Alibaba Cloud Model Studio Related Agreements](https://www.alibabacloud.com/help/en/model-studio/related-agreements), and applicable PRC generative AI regulations.
+- **Alibaba Cloud Model Studio / Tongyi Qianwen (通义千问大模型, China Mainland)**: Content sent to Alibaba Cloud Model Studio (DashScope) is processed within China Mainland by Alibaba Cloud under the [Alibaba Cloud Legal Notices & Privacy Policy](https://terms.aliyun.com), [Alibaba Cloud Model Studio Related Agreements](https://help.aliyun.com/document_detail/2711833.html), and applicable PRC generative AI regulations.
 
 Please avoid submitting passwords, financial credentials, government IDs, medical records, or confidential third-party information to any AI feature.
 
