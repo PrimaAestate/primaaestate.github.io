@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.2.0",
+    "date": "2026-12-23",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Features\n\n- Added regional AI service support for China Mainland for AI dish photo generation and enhancement, with automatic App Store Storefront-based routing and faster local connections.\n- Added localized AI-generated dish image notices in the menu editor and regional AI model filing information in settings."
+  },
+  {
     "version": "2.1.0",
     "date": "2026-12-22",
     "platforms": [
