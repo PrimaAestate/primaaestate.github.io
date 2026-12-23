@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.8.0",
+    "date": "2026-12-23",
+    "platforms": [
+      "iOS"
+    ],
+    "notes": "Features\n\n- Added regional AI service support for China Mainland across character chat, text-to-speech, and live voice calls with automatic Storefront-based routing and faster local connections.\n- Added dynamic model selection with regional compliance labels and AI model filing information in settings."
+  },
+  {
     "version": "1.7.1",
     "date": "2026-12-22",
     "platforms": [
