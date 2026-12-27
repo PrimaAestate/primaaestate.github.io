@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestateは、Mac、iPhone、iPad、Safari向けの軽量なアプリを開発しています。",
+    "homeTitleTemplate": "Mac、iPhone、Safari向けの軽量アプリ",
+    "homeDescription": "Prima Aestateは、Aestate、NoMedia、Web Copilot、Console Miniなど、Mac、iPhone、iPad、Safari向けの軽量なアプリを開発しています。"
+  },
+  "theme": {
+    "home": "ホーム",
+    "apps": "アプリ",
+    "updates": "アップデート",
+    "contact": "お問い合わせ",
+    "feedback": "フィードバック",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. All rights reserved.",
+    "lastUpdated": "更新日",
+    "outline": "このページの内容",
+    "returnToTop": "トップに戻る",
+    "menu": "メニュー",
+    "appearance": "外観モード",
+    "language": "言語を変更",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ"
+  },
+  "home": {
+    "tagline": "Mac、iPhone、iPad、Safari向けの軽量アプリ。",
+    "appsHeading": "アプリ",
+    "ossPrefix": "オープンソースプロジェクトをお探しですか？こちら：",
+    "ossLink": "オープンソースプロジェクト"
+  },
+  "app": {
+    "download": "App Storeからダウンロード",
+    "features": "機能",
+    "screenshots": "スクリーンショット",
+    "whatsNew": "新機能",
+    "iconAlt": "{name}のアイコン",
+    "shotAlt": "{name}のスクリーンショット：{caption}",
+    "shotAltNumbered": "{name}のスクリーンショット {n}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "iPhone、iPad、Mac、Apple TVに対応する、軽量で安定した使いやすいネットワークツール。バッテリー消費を最小限に抑えるように設計されています。",
+      "features": [
+        "プロキシトラフィックのみを処理する軽量プロキシで、バッテリー消費を最小限に抑制",
+        "サーバとサブスクリプション：AnyTLS、VLESS、VMess、Trojan、Shadowsocks（REALITY / gRPC）",
+        "拡張モード：必要に応じてWebRTC（STUN/ICE）をプロキシ経由でルーティング",
+        "デバイス間で構成を共有、またはLAN上でHTTPプロキシを共有",
+        "接続、グローバルモード、UDPリレー用のショートカットとSiri（iPhone、iPad、Mac、Apple TV）"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "Safariのページから画像やメディアを削除して、すっきりと速く、データ通信量を節約しながら読めます。",
+      "features": [
+        "Webページから画像やメディアを削除して、コンテンツをすっきり表示",
+        "メディアを読み込まないことでデータ通信量を節約",
+        "ブラウジング速度を向上"
+      ],
+      "shots": ["集中", "Webサイトごとの制御", "CAPTCHA許可リスト", "ダークモード"]
+    },
+    "web-copilot": {
+      "description": "ブラウザをAIにおまかせ。対話しながらWebページを開き、分析し、操作できます。",
+      "features": [
+        "閲覧中のページを要約し、内容について質問",
+        "回答の該当箇所をページ上でハイライト",
+        "タスクを伝えると、フォームへの入力やページ内のクリックを実行。各ステップが表示され、停止ボタンも利用可能",
+        "チャットでタブやウインドウを開く、切り替える、整理する",
+        "iPhone、iPad、Macでライトモードとダークモードに対応。Safari機能拡張を有効にするためのガイドを内蔵"
+      ],
+      "shots": [
+        "読む量は少なく、知ることは多く。",
+        "ページに質問。答えが光る。",
+        "タスクを伝えて、あとは見るだけ。",
+        "昼も夜も。どのページでも。"
+      ]
+    },
+    "hello-hero": {
+      "description": "時を超えて、歴史上の人物、伝説の英雄、オペラのスターとチャットできます。",
+      "features": [
+        "あらゆる言語に対応",
+        "複数のキャラクターとの対話を切り替え",
+        "ボイスチャット：押しながら話す、再生 / TTS",
+        "会話内容のコピーと会話時刻の表示"
+      ],
+      "shots": ["英雄とチャット", "押しながら話して、返事を聞く", "英雄を切り替え", "ダークモードのチャット履歴"]
+    },
+    "console-mini": {
+      "description": "macOSとiOSのSafari向けの小さなWeb開発ツール。",
+      "features": [
+        "要素：DOMツリーとスタイルを調査・編集",
+        "コンソール：ログの表示、コードのテスト、オブジェクトの調査",
+        "リクエスト：現在のサイトのすべてのリクエストを詳細とともに表示",
+        "ストレージ：ローカルストレージ、セッションストレージ、Cookieを表示",
+        "ソース：読み込まれたソースファイルを表示し、ファイル・行・列からエラーを特定",
+        "シミュレータ：iPhone、iPad、またはカスタムサイズでページをプレビュー",
+        "iPhone、iPad、MacでのSafari機能拡張の設定ガイド"
+      ],
+      "shots": ["コンソール", "ネットワーク", "要素", "ソース（ダーク）"]
+    },
+    "url-editor-portable": {
+      "description": "プロトコル、ホスト、ポート、パス、パラメータなど、URLのあらゆる部分を簡単に表示・編集できます。",
+      "features": [
+        "ロケーション情報の表示と編集",
+        "パラメータの表示と編集",
+        "表示と編集をリアルタイムで同期",
+        "履歴を保存してすばやく呼び出し",
+        "iPhone、iPad、MacでのSafari機能拡張の設定ガイド"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "外部依存のない、軽量で超高速なJSONツリービューア。",
+      "features": [
+        "Java、TS、Goなどの型宣言を書き出し",
+        "ツリーのノードを瞬時に折りたたみ・展開",
+        "100%ネイティブコード、外部ライブラリなし",
+        "遅延読み込みで大きなファイルにも対応"
+      ],
+      "shots": ["ツリー", "折りたたみ", "コピー", "テーマ（ダーク）"]
+    },
+    "cashier-desk": {
+      "description": "iPadとiPhone向けの、高速でオフラインファーストのPOS、注文キオスク、キッチン注文管理アプリ。",
+      "features": [
+        "画面に合わせたPOSレイアウト：iPadでは分割画面で注文、iPhoneではすっきりした会計バー",
+        "お客様モードと店舗モードを搭載。Face IDまたはパスコードロックで管理設定を保護",
+        "注文番号、タップでの品目チェック、クイックメモ、編集、返金に対応したリアルタイムのキッチン注文一覧",
+        "ローカルネットワークで近くの複数デバイスを同期：ホストPOSをキッチンディスプレイやiPadの注文キオスクとペアリング",
+        "58mm Bluetooth ESC/POSサーマルレシート印刷",
+        "4:3のビジュアルメニューカード。カスタムカテゴリ、検索、ドラッグでの並べ替え、リアルタイム在庫管理、AI料理写真スタジオに対応",
+        "原価、日々の経費、純利益の帳簿。売上グラフとワンタップでのCSV書き出しに対応"
+      ],
+      "shots": [
+        "タップで注文、会計もすばやく",
+        "近くのデバイスと同期するキッチン注文一覧",
+        "ビジュアルメニューとリアルタイム在庫管理",
+        "売上と利益のグラフ",
+        "ダークモードの保存済みレシート"
+      ]
+    }
+  },
+  "updates": {
+    "title": "アップデート",
+    "description": "Prima Aestateのアプリのリリースとサーバ側のアップデート（新しい順）。",
+    "intro": "Prima Aestateの各アプリの最新リリースとサーバ側のアップデートです。サーバのアップデートは、App Storeのバージョン番号とは別に掲載しています。",
+    "loadMore": "さらに読み込む（過去の{count}件）"
+  },
+  "changelog": {
+    "serverUpdate": "サーバアップデート",
+    "initialRelease": "初回リリース。",
+    "olderUpdates": "過去のアップデート（{count}件）",
+    "olderVersions": "過去のバージョン（{count}件）"
+  },
+  "feedback": {
+    "title": "製品へのフィードバック",
+    "aboutLabel": "フィードバックについて",
+    "intro": "製品改善のため、問題の内容を詳しくご記入ください。よろしくお願いいたします。",
+    "publicPrefix": "フィードバックは",
+    "publicStrong": "公開",
+    "publicMiddle": "Issueとして投稿されます。投稿先：",
+    "publicSuffix": "。個人情報は含めないでください。対応状況はIssue内でお知らせします。Issueをブックマークするか、このページで状況をご確認ください。",
+    "preferEmail": "メールをご希望ですか？",
+    "writeTo": "宛先：",
+    "emailPrivate": "。メールは非公開で、当社のみが閲覧します。",
+    "application": "アプリ",
+    "chooseApplication": "アプリを選択してください",
+    "otherApp": "その他",
+    "summary": "概要",
+    "summaryOptional": "任意、1行",
+    "summaryPlaceholder": "例：一部のサイトでビデオが自動再生される",
+    "description": "詳細",
+    "descriptionHint": "手順、エラーメッセージ、アプリのバージョン。スクリーンショットのリンクがあれば貼り付けてください…",
+    "descriptionPlaceholder": "問題の内容を入力してください",
+    "couldNotSubmit": "送信できませんでした",
+    "submit": "フィードバックを送信",
+    "submitting": "送信中…",
+    "verifying": "確認中…",
+    "thanks": "フィードバックをお寄せいただきありがとうございます。対応状況はこちらに表示されます：",
+    "submitAnother": "別のフィードバックを送信",
+    "history": "フィードバック履歴",
+    "colTitle": "タイトル",
+    "colState": "状態",
+    "colCreated": "作成日",
+    "colUpdated": "更新日",
+    "stateOpen": "未解決",
+    "stateClosed": "クローズ",
+    "stateNotPlanned": "クローズ（対応予定なし）",
+    "errors": {
+      "captchaTimeout": "スパム対策の確認がタイムアウトしました。もう一度お試しください。",
+      "captchaFailed": "スパム対策の確認に失敗しました。もう一度お試しいただくか、メールでご連絡ください。",
+      "captchaLoad": "スパム対策の確認を読み込めませんでした。このページのコンテンツブロッカーを無効にして、再読み込みしてください。",
+      "captchaSlow": "スパム対策の確認に時間がかかりすぎています。もう一度お試しください。",
+      "app": "アプリを選択してください。",
+      "descriptionShort": "{min}文字以上で入力してください。",
+      "captcha": "スパム対策の確認に失敗したか、有効期限が切れました。もう一度お試しください。",
+      "rate_limited": "送信回数が多すぎます。1分ほど待ってから、もう一度お試しください。",
+      "descriptionRange": "詳細は{min}～{max}文字で入力してください。",
+      "upstream": "フィードバックサービスは一時的に利用できません。しばらくしてからもう一度お試しいただくか、support@primaaestate.cloudまでメールをお送りください。",
+      "generic": "問題が発生しました（HTTP {status}）。もう一度お試しください。",
+      "network": "ネットワークエラーです。接続を確認して、もう一度お試しください。"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 """Upsert one release into docs/data/changelogs/<slug>.json.
 
 Usage: python3 scripts/merge-changelog.py payload.json
-payload: {"slug", "version", "date"?, "platforms"?, "notes"?}
+payload: {"slug", "version", "date"?, "platforms"?, "notes"?, "i18n"?: {locale: notes}}
 """
 import json, os, re, sys, datetime, importlib.util
 
@@ -27,5 +27,8 @@ entry = {"version": version, "date": (old or {}).get("date") or date, "platforms
 rows = [r for r in rows if r["version"] != version] + [entry]
 key = lambda e: [int(x) for x in e["version"].split(".")]
 rows.sort(key=key, reverse=True)
+# The Aestate wording filter only understands English, so its translations are reviewed by hand.
+if slug not in fc.NEUTRAL:
+    fc.save_translations([(code, entry["notes"], text) for code, text in (p.get("i18n") or {}).items()])
 json.dump(rows, open(path, "w"), indent=2, ensure_ascii=False)
 print(f"{slug} {version}: {'updated' if old else 'added'}")

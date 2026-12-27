@@ -17,18 +17,23 @@ export function newestFirst(a, b) {
   return (b.date || '').localeCompare(a.date || '');
 }
 
-// App-specific extras are inserted before the last bullet of the shared notes
-// so a common closing line (for example IAP prices) stays last.
+const isBulletExtra = (text) => text.trimStart().startsWith('- ');
+
+// Bullet-only app extras are inserted before the last shared bullet so a common
+// closing line (for example IAP prices) stays last. Sectioned extras (with their
+// own heading, such as "Features\n\n- ...") are appended as a separate section.
 export function resolveServerNotes(entry, slug) {
   const notes = entry && entry.notes ? entry.notes : '';
   const extra = entry && entry.extras && slug ? entry.extras[slug] : undefined;
   if (!extra) return notes;
+  if (!notes) return extra;
+  if (!isBulletExtra(extra)) return `${notes}\n\n${extra}`;
   const lines = notes.split('\n');
   let last = -1;
   for (let i = 0; i < lines.length; i++) {
     if (lines[i].startsWith('- ')) last = i;
   }
-  if (last < 0) return notes ? `${notes}\n${extra}` : extra;
+  if (last < 0) return `${notes}\n${extra}`;
   return [...lines.slice(0, last), extra, ...lines.slice(last)].join('\n');
 }
 
@@ -68,9 +73,11 @@ export function updatesFeed(changelogFiles = {}, shared = []) {
   return [...appRows, ...serverRows].sort(newestFirst);
 }
 
-export function entryLabel(entry) {
+const EN_LABELS = {serverUpdate: 'Server update', initialRelease: 'Initial release.'};
+
+export function entryLabel(entry, labels = EN_LABELS) {
   return entry.kind === 'server'
-    ? `Server update${entry.version ? ` · ${entry.version}` : ''}`
+    ? `${labels.serverUpdate}${entry.version ? ` · ${entry.version}` : ''}`
     : entry.version;
 }
 
@@ -80,32 +87,51 @@ export function entryMeta(entry) {
     : `${entry.date} · ${entry.platforms.join(', ')}`;
 }
 
-export function entryNotes(entry, slug) {
+export function entryNotes(entry, slug, labels = EN_LABELS) {
   if (entry && entry.kind === 'server' && (entry.extras || slug)) {
     const resolved = slug ? resolveServerNotes(entry, slug) : (entry.notes || '');
     return resolved;
   }
-  return entry.notes || (entry.kind === 'app' && entry.version === '1.0' ? 'Initial release.' : '');
+  return entry.notes || (entry.kind === 'app' && entry.version === '1.0' ? labels.initialRelease : '');
 }
 
 export function entryNotesWithExtras(entry) {
   const notes = entry && entry.notes ? entry.notes : '';
   const extras = entry && entry.extras ? entry.extras : {};
   const apps = Array.isArray(entry && entry.apps) ? entry.apps : Object.keys(extras);
-  const blocks = [];
+  const inlineBlocks = [];
+  const sectionBlocks = [];
   for (const slug of apps) {
-    if (!extras[slug]) continue;
-    blocks.push(`${APP_NAMES[slug] || slug}\n${extras[slug]}`);
+    const extra = extras[slug];
+    if (!extra) continue;
+    const name = APP_NAMES[slug] || slug;
+    if (isBulletExtra(extra)) {
+      inlineBlocks.push(`${name}\n${extra}`);
+    } else {
+      const nl = extra.indexOf('\n');
+      sectionBlocks.push(nl >= 0 ? `${name} · ${extra.slice(0, nl)}${extra.slice(nl)}` : `${name} · ${extra}`);
+    }
   }
-  const extraText = blocks.join('\n');
-  if (!extraText) return notes;
-  if (!notes) return extraText;
-  // Keep labeled extras in the same section, before the last shared bullet.
-  const lines = notes.split('\n');
-  let last = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith('- ')) last = i;
+  let out = notes;
+  if (inlineBlocks.length) {
+    const inlineText = inlineBlocks.join('\n\n');
+    if (!out) {
+      out = inlineText;
+    } else {
+      // Keep labeled bullet extras in the same section, before the last shared bullet, with blank-line separation.
+      const lines = out.split('\n');
+      let last = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].startsWith('- ')) last = i;
+      }
+      out = last < 0
+        ? `${out}\n\n${inlineText}`
+        : [...lines.slice(0, last), '', inlineText, '', ...lines.slice(last)].join('\n');
+    }
   }
-  if (last < 0) return `${notes}\n${extraText}`;
-  return [...lines.slice(0, last), extraText, ...lines.slice(last)].join('\n');
+  if (sectionBlocks.length) {
+    const sectionText = sectionBlocks.join('\n\n');
+    out = out ? `${out}\n\n${sectionText}` : sectionText;
+  }
+  return out;
 }

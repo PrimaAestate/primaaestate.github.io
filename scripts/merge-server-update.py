@@ -2,7 +2,8 @@
 """Upsert one server update into docs/data/server-updates/shared.json.
 
 Usage: python3 scripts/merge-server-update.py payload.json
-payload: {"date"?, "version"?, "apps"?, "notes", "extras"?}
+payload: {"date"?, "version"?, "apps"?, "notes", "extras"?,
+          "i18n"?: {locale: {"notes"?, "extras"?}}}
 """
 import datetime
 import importlib.util
@@ -70,6 +71,14 @@ for slug, extra_text in raw_extras.items():
     if extra_text is not None and str(extra_text).strip():
         extras[slug] = normalize_notes(extra_text, f"extras.{slug}")
 
+translations = []
+for code, item in (p.get("i18n") or {}).items():
+    if item.get("notes"):
+        translations.append((code, notes, normalize_notes(item["notes"], f"i18n.{code}.notes")))
+    for slug, text in (item.get("extras") or {}).items():
+        if slug in extras:
+            translations.append((code, extras[slug], normalize_notes(text, f"i18n.{code}.extras.{slug}")))
+
 path = os.path.join(here, "..", "docs", "data", "server-updates", "shared.json")
 rows = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
 
@@ -101,6 +110,8 @@ for r in rows:
 
 kept.append(entry)
 kept.sort(key=lambda e: e.get("date", ""), reverse=True)
+
+fc.save_translations(translations)
 
 os.makedirs(os.path.dirname(path), exist_ok=True)
 with open(path, "w", encoding="utf-8") as f:

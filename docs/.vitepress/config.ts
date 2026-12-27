@@ -1,67 +1,70 @@
 import { defineConfig } from "vitepress";
+import { LOCALES, prefixOf, format } from '../i18n/locales.js';
+import { loadStrings, APP_SLUGS } from '../i18n/load.js';
+import { APP_NAMES } from '../components/changelog.js';
+import { SITE, pageMeta, headTags } from './seo';
 
-const SITE = 'https://www.primaaestate.cloud';
-// Bump this when replacing docs/public/og-default.jpg so crawlers refetch the card.
-const OG_DEFAULT = `${SITE}/og-default.jpg?v=20261113`;
 // Google Analytics 4 measurement ID. Set to '' to disable.
 const GA_ID = 'G-S66MPLRFJZ';
 
+function themeFor(code: string) {
+  const t = loadStrings(code).theme;
+  const prefix = prefixOf(code);
+  return {
+    nav: [
+      { text: t.home, link: `${prefix}/` },
+      { text: t.apps, items: APP_SLUGS.map((slug: string) => ({ text: APP_NAMES[slug], link: `${prefix}/apps/${slug}` })) },
+      { text: t.updates, link: `${prefix}/updates` },
+      { text: t.contact, link: 'mailto:support@primaaestate.cloud' },
+      { text: t.feedback, link: `${prefix}/Feedback` },
+      { text: t.privacy, link: `${prefix}/PrivacyPolicy` },
+      { text: t.terms, link: `${prefix}/TermsOfService` },
+    ],
+    footer: {
+      // message: 'Released under the MIT License.',
+      copyright: format(t.copyright, { year: new Date().getFullYear() }),
+    },
+    lastUpdatedText: t.lastUpdated,
+    outlineTitle: t.outline,
+    returnToTopLabel: t.returnToTop,
+    sidebarMenuLabel: t.menu,
+    darkModeSwitchLabel: t.appearance,
+    langMenuLabel: t.language,
+    docFooter: { prev: t.previousPage, next: t.nextPage },
+  };
+}
+
 export default defineConfig({
   appearance: true,
-  lang: 'en-US',
   title: 'Prima Aestate',
-  description: 'Prima Aestate makes lightweight apps for Mac, iPhone, iPad and Safari.',
   cleanUrls: true,
   sitemap: { hostname: SITE },
+  // English templates live in [locale]/en but are served from the root.
+  rewrites: {
+    'en/index.md': 'index.md',
+    'en/updates.md': 'updates.md',
+    'en/Feedback.md': 'Feedback.md',
+    ...Object.fromEntries(APP_SLUGS.map((slug: string) => [`en/apps/${slug}.md`, `apps/${slug}.md`])),
+  },
+  locales: Object.fromEntries(
+    LOCALES.map(({ code, lang, label }) => [
+      code === 'en' ? 'root' : code,
+      { label, lang, description: loadStrings(code).site.description, themeConfig: themeFor(code) },
+    ]),
+  ),
   head: [
     ['meta', { property: 'og:site_name', content: 'Prima Aestate' }],
     ['meta', { name: 'twitter:site', content: '@Bellis_Light' }],
   ],
+  transformPageData(pageData) {
+    const meta = pageMeta(pageData);
+    return { ...meta, title: meta.title || pageData.title };
+  },
   transformHead({ pageData }) {
-    // site-wide defaults for pages without their own og tags
-    const fm = pageData.frontmatter || {};
-    const own = (fm.head || []).some((h: any) => h[1] && h[1].property === 'og:image');
-    if (own) return [];
-    const path = pageData.relativePath.replace(/(index)?\.md$/, '');
-    const title = path === '' ? 'Prima Aestate | Lightweight apps for Mac, iPhone and Safari' : pageData.title ? `${pageData.title} | Prima Aestate` : 'Prima Aestate';
-    const desc = pageData.description || 'Prima Aestate makes lightweight apps for Mac, iPhone, iPad and Safari.';
-    return [
-      ['meta', { property: 'og:type', content: 'website' }],
-      ['meta', { property: 'og:title', content: title }],
-      ['meta', { property: 'og:description', content: desc }],
-      ['meta', { property: 'og:url', content: `${SITE}/${path}` }],
-      ['meta', { property: 'og:image', content: OG_DEFAULT }],
-      ['meta', { property: 'og:image:width', content: '1200' }],
-      ['meta', { property: 'og:image:height', content: '630' }],
-      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-      ['meta', { name: 'twitter:title', content: title }],
-      ['meta', { name: 'twitter:description', content: desc }],
-      ['meta', { name: 'twitter:image', content: OG_DEFAULT }],
-    ];
+    return headTags(pageData);
   },
   themeConfig: {
     logo: '/logo.svg',
-    nav: [
-      { text: 'Home', link: '/' },
-      {
-        text: 'Apps',
-        items: [
-          { text: 'Aestate', link: '/apps/aestate' },
-          { text: 'NoMedia', link: '/apps/nomedia' },
-          { text: 'Web Copilot', link: '/apps/web-copilot' },
-          { text: 'Hello, Hero', link: '/apps/hello-hero' },
-          { text: 'Console Mini', link: '/apps/console-mini' },
-          { text: 'URL Editor Portable', link: '/apps/url-editor-portable' },
-          { text: 'JSON Tree', link: '/apps/json-tree' },
-          { text: 'Cashier Desk', link: '/apps/cashier-desk' },
-        ],
-      },
-      { text: 'Updates', link: '/updates' },
-      { text: 'Contact Us', link: 'mailto:support@primaaestate.cloud' },
-      { text: 'Feedback', link: '/Feedback' },
-      { text: 'Privacy Policy', link: '/PrivacyPolicy' },
-      { text: 'Terms of Service', link: '/TermsOfService' },
-    ],
     socialLinks: [
       {
         icon: 'github',
@@ -72,11 +75,6 @@ export default defineConfig({
         link: 'https://x.com/Bellis_Light',
       },
     ],
-    footer: {
-      // message: 'Released under the MIT License.',
-      copyright: `Copyright © 2016-${new Date().getFullYear()} Prima Aestate LLC. All rights reserved.`,
-    },
-    lastUpdatedText: 'Updated Date',
   },
   async transformHtml(code) {
     if (!GA_ID) return code;

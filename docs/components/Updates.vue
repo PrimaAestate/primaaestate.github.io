@@ -1,40 +1,41 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import sharedServerUpdates from '../data/server-updates/shared.json';
-import { updatesFeed, APP_NAMES, entryLabel, entryMeta, entryNotes, entryNotesWithExtras } from './changelog.js';
+import { APP_NAMES, entryLabel, entryMeta, entryNotes, entryNotesWithExtras } from './changelog.js';
+import { format, prefixOf } from '../i18n/locales.js';
 
-const files = import.meta.glob('../data/changelogs/*.json', { eager: true, import: 'default' }) as Record<string, any[]>;
-const changelogFiles = Object.fromEntries(
-  Object.entries(files).map(([p, rows]) => [p.split('/').pop()!.replace('.json', ''), rows]),
-);
-const all = updatesFeed(changelogFiles, sharedServerUpdates as any[]);
+const props = defineProps<{ locale: string; data: { t: Record<string, string>; changelogT: any; feed: any[] } }>();
+const all = props.data.feed;
 const shown = ref(30);
 const items = computed(() => all.slice(0, shown.value));
 const nameOf = (slug: string) => APP_NAMES[slug] || slug;
+const appLink = (slug: string) => `${prefixOf(props.locale)}/apps/${slug}`;
+const notesOf = (e: any) => (e.kind === 'server' ? entryNotesWithExtras(e) : entryNotes(e, undefined, props.data.changelogT));
 </script>
 
 <template>
   <div class="updates">
+    <h1>{{ data.t.title }}</h1>
+    <p>{{ data.t.intro }}</p>
     <div v-for="e in items" :key="(e.slug || 'server') + e.key" class="up-entry">
       <div class="up-apps">
-        <a v-for="slug in e.apps" :key="slug" :href="`/apps/${slug}`" class="up-app">
+        <a v-for="slug in e.apps" :key="slug" :href="appLink(slug)" class="up-app">
           <img :src="`/img/apps/${slug}/icon.png`" :alt="nameOf(slug)" />
         </a>
       </div>
       <div class="up-body">
         <div class="up-head">
           <template v-if="e.kind === 'server'">
-            <a v-for="slug in e.apps" :key="slug" :href="`/apps/${slug}`"><strong>{{ nameOf(slug) }}</strong></a>
+            <a v-for="slug in e.apps" :key="slug" :href="appLink(slug)"><strong>{{ nameOf(slug) }}</strong></a>
           </template>
-          <a v-else :href="`/apps/${e.slug}`"><strong>{{ e.name }}</strong></a>
-          <span class="up-ver">{{ entryLabel(e) }}</span>
+          <a v-else :href="appLink(e.slug)"><strong>{{ e.name }}</strong></a>
+          <span class="up-ver">{{ entryLabel(e, data.changelogT) }}</span>
           <span class="up-meta">{{ entryMeta(e) }}</span>
         </div>
-        <div v-if="e.kind === 'server' ? entryNotesWithExtras(e) : entryNotes(e)" class="up-notes">{{ e.kind === 'server' ? entryNotesWithExtras(e) : entryNotes(e) }}</div>
+        <div v-if="notesOf(e)" class="up-notes">{{ notesOf(e) }}</div>
       </div>
     </div>
     <button v-if="shown < all.length" class="up-more" @click="shown += 30">
-      Load more ({{ all.length - shown }} older)
+      {{ format(data.t.loadMore, { count: all.length - shown }) }}
     </button>
   </div>
 </template>

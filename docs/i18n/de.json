@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate entwickelt schlanke Apps für Mac, iPhone, iPad und Safari.",
+    "homeTitleTemplate": "Schlanke Apps für Mac, iPhone und Safari",
+    "homeDescription": "Prima Aestate entwickelt schlanke Apps für Mac, iPhone, iPad und Safari, darunter Aestate, NoMedia, Web Copilot, Console Mini und weitere."
+  },
+  "theme": {
+    "home": "Startseite",
+    "apps": "Apps",
+    "updates": "Updates",
+    "contact": "Kontakt",
+    "feedback": "Feedback",
+    "privacy": "Datenschutzrichtlinie",
+    "terms": "Nutzungsbedingungen",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. Alle Rechte vorbehalten.",
+    "lastUpdated": "Aktualisiert am",
+    "outline": "Auf dieser Seite",
+    "returnToTop": "Nach oben",
+    "menu": "Menü",
+    "appearance": "Erscheinungsbild",
+    "language": "Sprache ändern",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite"
+  },
+  "home": {
+    "tagline": "Schlanke Apps für Mac, iPhone, iPad und Safari.",
+    "appsHeading": "Apps",
+    "ossPrefix": "Sie suchen unsere Open-Source-Projekte? Siehe",
+    "ossLink": "Open-Source-Projekte"
+  },
+  "app": {
+    "download": "Laden im App Store",
+    "features": "Funktionen",
+    "screenshots": "Bildschirmfotos",
+    "whatsNew": "Neue Funktionen",
+    "iconAlt": "Symbol von {name}",
+    "shotAlt": "Bildschirmfoto von {name}: {caption}",
+    "shotAltNumbered": "Bildschirmfoto {n} von {name}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "Ein schlankes, stabiles und einfach zu bedienendes Netzwerktool für iPhone, iPad, Mac und Apple TV, das den Batterieverbrauch möglichst gering halten soll.",
+      "features": [
+        "Schlanker Proxy, der nur den Proxy-Datenverkehr verarbeitet, um den Batterieverbrauch zu minimieren",
+        "Server und Abonnements: AnyTLS, VLESS, VMess, Trojan, Shadowsocks (REALITY / gRPC)",
+        "Erweiterter Modus: WebRTC (STUN/ICE) optional über den Proxy leiten",
+        "Konfiguration zwischen Geräten teilen oder einen HTTP-Proxy in Ihrem lokalen Netzwerk bereitstellen",
+        "Kurzbefehle und Siri zum Verbinden, für den globalen Modus und UDP Relay – auf iPhone, iPad, Mac und Apple TV"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "Entfernen Sie Bilder und Medien von Safari-Seiten, um übersichtlicher, schneller und datensparend zu lesen.",
+      "features": [
+        "Entfernt Bilder und Medien von Webseiten für übersichtlichere Inhalte",
+        "Spart Datenvolumen, da keine Medien geladen werden",
+        "Beschleunigt das Surfen"
+      ],
+      "shots": ["Fokus", "Steuerung pro Website", "Captcha-Ausnahmeliste", "Dunkelmodus"]
+    },
+    "web-copilot": {
+      "description": "Lassen Sie die KI den Browser übernehmen: Webseiten im Dialog öffnen, analysieren und bedienen.",
+      "features": [
+        "Die gerade gelesene Seite zusammenfassen und Fragen dazu stellen",
+        "Antworten direkt auf der Seite markieren",
+        "Eine Aufgabe beschreiben und zusehen, wie Formulare ausgefüllt und Seiten durchgeklickt werden – jeder Schritt wird angezeigt, mit Stopptaste",
+        "Tabs und Fenster per Chat öffnen, wechseln und organisieren",
+        "Hell- und Dunkelmodus auf iPhone, iPad und Mac, mit integrierter Anleitung zum Aktivieren der Safari-Erweiterung"
+      ],
+      "shots": [
+        "Weniger lesen. Mehr wissen.",
+        "Seite fragen. Antworten leuchten auf.",
+        "Aufgabe nennen. Zusehen.",
+        "Tag und Nacht. Auf jeder Seite."
+      ]
+    },
+    "hello-hero": {
+      "description": "Chatten Sie über die Zeiten hinweg mit historischen Persönlichkeiten, legendären Helden und Opernstars.",
+      "features": [
+        "Unterstützt jede Sprache",
+        "Zwischen mehreren Rollendialogen wechseln",
+        "Sprachchat: zum Sprechen gedrückt halten, Wiedergabe / TTS",
+        "Dialoginhalte kopieren und Uhrzeit der Dialoge ansehen"
+      ],
+      "shots": ["Mit einem Helden chatten", "Halten, sprechen, Antwort hören", "Helden wechseln", "Chatverlauf im Dunkelmodus"]
+    },
+    "console-mini": {
+      "description": "Ein kompaktes Webentwicklungstool für Safari auf macOS und iOS.",
+      "features": [
+        "Elemente: DOM-Baum und Stile prüfen und bearbeiten",
+        "Konsole: Protokolle ansehen, Code testen und Objekte untersuchen",
+        "Anfragen: alle Anfragen der aktuellen Website mit Details ansehen",
+        "Speicher: Local Storage, Session Storage und Cookies ansehen",
+        "Quellen: geladene Quelldateien ansehen und Fehler nach Datei, Zeile und Spalte finden",
+        "Simulator: Seiten in iPhone-, iPad- oder eigenen Größen in der Vorschau ansehen",
+        "Geführte Einrichtung der Safari-Erweiterung auf iPhone, iPad und Mac"
+      ],
+      "shots": ["Konsole", "Netzwerk", "Elemente", "Quellen (dunkel)"]
+    },
+    "url-editor-portable": {
+      "description": "Jeden Teil einer URL einfach ansehen und bearbeiten: Protokoll, Host, Port, Pfad und Parameter.",
+      "features": [
+        "Adressinformationen ansehen und bearbeiten",
+        "Parameter ansehen und bearbeiten",
+        "Echtzeit-Synchronisierung beim Ansehen und Bearbeiten",
+        "Verlauf sichern und schnell abrufen",
+        "Geführte Einrichtung der Safari-Erweiterung auf iPhone, iPad und Mac"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "Eine schlanke, blitzschnelle JSON-Baumvorschau ohne externe Abhängigkeiten.",
+      "features": [
+        "Typdeklarationen für Java, TS, Go und mehr exportieren",
+        "Baumknoten sofort ein- und ausklappen",
+        "100 % nativer Code, keine externen Bibliotheken",
+        "Verarbeitet große Dateien durch verzögertes Laden"
+      ],
+      "shots": ["Baum", "Einklappen", "Kopieren", "Themen (dunkel)"]
+    },
+    "cashier-desk": {
+      "description": "Eine schnelle, offline-fähige App für Kasse (POS), Bestellterminal und Küchenwarteschlange auf iPad und iPhone.",
+      "features": [
+        "Anpassbares Kassenlayout: Bestellen im geteilten Bildschirm auf dem iPad und eine kompakte Bezahlleiste auf dem iPhone",
+        "Kunden- und Händlermodus mit Sperre per Face ID oder Code zum Schutz der Verwaltungseinstellungen",
+        "Live-Küchenwarteschlange mit Bestellnummern, Abhaken per Tippen, Kurznotizen, Bearbeiten und Erstatten",
+        "Synchronisierung mehrerer Geräte in der Nähe über das lokale Netzwerk: Hauptkasse mit Küchendisplays oder iPad-Bestellterminals koppeln",
+        "Bondruck über 58-mm-Bluetooth-Thermodrucker (ESC/POS)",
+        "Bebilderte Menükarten im Format 4:3 mit eigenen Kategorien, Suche, Sortieren per Ziehen, Live-Bestandsverwaltung und KI-Fotostudio für Gerichte",
+        "Übersicht über Kosten, Tagesausgaben und Nettogewinn mit Umsatzdiagrammen und CSV-Export mit einem Tipp"
+      ],
+      "shots": [
+        "Antippen, bestellen, schnell kassieren",
+        "Live-Küchenwarteschlange, synchron",
+        "Bildmenü und Live-Bestand",
+        "Umsatz- und Gewinndiagramme",
+        "Gesicherte Belege im Dunkelmodus"
+      ]
+    }
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "App-Versionen und serverseitige Updates für die Apps von Prima Aestate, die neuesten zuerst.",
+    "intro": "Die neuesten App-Versionen und serverseitigen Updates aller Apps von Prima Aestate. Server-Updates werden getrennt von den Versionsnummern im App Store aufgeführt.",
+    "loadMore": "Mehr laden ({count} ältere)"
+  },
+  "changelog": {
+    "serverUpdate": "Server-Update",
+    "initialRelease": "Erste Version.",
+    "olderUpdates": "Ältere Updates ({count})",
+    "olderVersions": "Ältere Versionen ({count})"
+  },
+  "feedback": {
+    "title": "Produktfeedback",
+    "aboutLabel": "Über Feedback",
+    "intro": "Bitte beschreiben Sie das Problem ausführlich, damit wir das Produkt verbessern können. Vielen Dank!",
+    "publicPrefix": "Ihr Feedback wird als",
+    "publicStrong": "öffentliches",
+    "publicMiddle": "Issue auf",
+    "publicSuffix": " veröffentlicht. Bitte geben Sie keine personenbezogenen Daten an. Wir antworten im Issue – setzen Sie ein Lesezeichen oder sehen Sie auf dieser Seite nach dem Status.",
+    "preferEmail": "Lieber per E-Mail?",
+    "writeTo": "Schreiben Sie an",
+    "emailPrivate": ". E-Mails sind privat – nur wir sehen sie.",
+    "application": "App",
+    "chooseApplication": "Bitte wählen Sie eine App",
+    "otherApp": "Sonstige",
+    "summary": "Zusammenfassung",
+    "summaryOptional": "Optional, eine Zeile",
+    "summaryPlaceholder": "z. B. Videos werden auf manchen Websites weiterhin automatisch abgespielt",
+    "description": "Beschreibung",
+    "descriptionHint": "Schritte, Fehlermeldungen, App-Version; fügen Sie ggf. einen Link zu einem Bildschirmfoto ein …",
+    "descriptionPlaceholder": "Beschreiben Sie das Problem",
+    "couldNotSubmit": "Senden nicht möglich",
+    "submit": "Feedback senden",
+    "submitting": "Wird gesendet …",
+    "verifying": "Wird überprüft …",
+    "thanks": "Vielen Dank für Ihr Feedback! Den Fortschritt zum Problem sehen Sie hier:",
+    "submitAnother": "Weiteres Feedback senden",
+    "history": "Ihr Feedbackverlauf",
+    "colTitle": "Titel",
+    "colState": "Status",
+    "colCreated": "Erstellt",
+    "colUpdated": "Aktualisiert",
+    "stateOpen": "offen",
+    "stateClosed": "geschlossen",
+    "stateNotPlanned": "geschlossen (nicht geplant)",
+    "errors": {
+      "captchaTimeout": "Zeitüberschreitung bei der Spamschutz-Prüfung. Bitte versuchen Sie es erneut.",
+      "captchaFailed": "Die Spamschutz-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.",
+      "captchaLoad": "Die Spamschutz-Prüfung konnte nicht geladen werden. Bitte deaktivieren Sie Inhaltsblocker für diese Seite und laden Sie sie neu.",
+      "captchaSlow": "Die Spamschutz-Prüfung dauert zu lange. Bitte versuchen Sie es erneut.",
+      "app": "Bitte wählen Sie eine App.",
+      "descriptionShort": "Bitte geben Sie mindestens {min} Zeichen ein.",
+      "captcha": "Die Spamschutz-Prüfung ist fehlgeschlagen oder abgelaufen. Bitte versuchen Sie es erneut.",
+      "rate_limited": "Zu viele Einsendungen. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+      "descriptionRange": "Die Beschreibung muss {min}–{max} Zeichen lang sein.",
+      "upstream": "Unser Feedbackdienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut oder schreiben Sie an support@primaaestate.cloud.",
+      "generic": "Etwas ist schiefgelaufen (HTTP {status}). Bitte versuchen Sie es erneut.",
+      "network": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    }
+  }
+}

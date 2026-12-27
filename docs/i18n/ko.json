@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate는 Mac, iPhone, iPad 및 Safari용 가벼운 앱을 만듭니다.",
+    "homeTitleTemplate": "Mac, iPhone 및 Safari용 가벼운 앱",
+    "homeDescription": "Prima Aestate는 Aestate, NoMedia, Web Copilot, Console Mini 등 Mac, iPhone, iPad 및 Safari용 가벼운 앱을 만듭니다."
+  },
+  "theme": {
+    "home": "홈",
+    "apps": "앱",
+    "updates": "업데이트",
+    "contact": "문의하기",
+    "feedback": "피드백",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용약관",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. All rights reserved.",
+    "lastUpdated": "업데이트 날짜",
+    "outline": "이 페이지 목차",
+    "returnToTop": "맨 위로 돌아가기",
+    "menu": "메뉴",
+    "appearance": "화면 모드",
+    "language": "언어 변경",
+    "previousPage": "이전 페이지",
+    "nextPage": "다음 페이지"
+  },
+  "home": {
+    "tagline": "Mac, iPhone, iPad 및 Safari용 가벼운 앱.",
+    "appsHeading": "앱",
+    "ossPrefix": "오픈소스 프로젝트를 찾고 계신가요?",
+    "ossLink": "오픈소스 프로젝트 보기"
+  },
+  "app": {
+    "download": "App Store에서 다운로드",
+    "features": "주요 기능",
+    "screenshots": "스크린샷",
+    "whatsNew": "새로운 기능",
+    "iconAlt": "{name} 아이콘",
+    "shotAlt": "{name} 스크린샷: {caption}",
+    "shotAltNumbered": "{name} 스크린샷 {n}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "배터리 소모를 최소화하도록 설계된 iPhone, iPad, Mac 및 Apple TV용 가볍고 안정적이며 사용하기 쉬운 네트워크 도구입니다.",
+      "features": [
+        "프록시 트래픽만 처리하여 배터리 소모를 최소화하는 경량 프록시",
+        "서버 및 구독 지원: AnyTLS, VLESS, VMess, Trojan, Shadowsocks (REALITY / gRPC)",
+        "향상된 모드: 선택적으로 WebRTC (STUN/ICE) 트래픽을 프록시로 라우팅",
+        "기기 간 구성 공유 또는 로컬 네트워크(LAN)에서 HTTP 프록시 공유",
+        "iPhone, iPad, Mac 및 Apple TV에서 연결, 글로벌 모드, UDP 릴레이를 위한 단축어 및 Siri 지원"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "Safari 페이지에서 이미지와 미디어를 제거해 더 깔끔하고 빠르며 데이터를 절약하는 읽기 환경을 제공합니다.",
+      "features": [
+        "웹페이지에서 이미지와 미디어를 제거해 콘텐츠를 더욱 깔끔하게 표시",
+        "미디어를 불러오지 않아 데이터 사용량 절약",
+        "웹 브라우징 속도 향상"
+      ],
+      "shots": ["집중 모드", "웹사이트별 제어", "CAPTCHA 허용 목록", "다크 모드"]
+    },
+    "web-copilot": {
+      "description": "AI에게 브라우저를 맡겨 보세요. 대화만으로 웹페이지를 열고 분석하며 직접 조작할 수 있습니다.",
+      "features": [
+        "보고 있는 페이지를 요약하고 내용에 대해 질문",
+        "페이지에서 답변이 있는 부분을 바로 하이라이트",
+        "작업을 설명하면 양식 입력과 클릭을 단계별로 실행하며, 언제든 중지 버튼으로 제어 가능",
+        "채팅으로 탭과 윈도우 열기, 전환 및 정리",
+        "iPhone, iPad 및 Mac에서 라이트/다크 모드 지원, Safari 확장 프로그램 활성화 가이드 내장"
+      ],
+      "shots": [
+        "덜 읽고, 더 많이 알아보세요.",
+        "페이지에 물어보세요. 답이 바로 빛납니다.",
+        "할 일을 말하고, 실행되는 모습을 지켜보세요.",
+        "낮에도 밤에도. 모든 페이지에서."
+      ]
+    },
+    "hello-hero": {
+      "description": "시공간을 넘어 역사 속 인물, 전설의 영웅, 오페라 스타와 대화를 나눠 보세요.",
+      "features": [
+        "모든 언어 지원",
+        "여러 캐릭터 대화 간 자유로운 전환",
+        "음성 채팅: 길게 눌러 말하기, 음성 재생 / TTS",
+        "대화 내용 복사 및 대화 시간 확인"
+      ],
+      "shots": ["영웅과 대화하기", "길게 눌러 말하고 답변 듣기", "영웅 전환하기", "다크 모드의 대화 기록"]
+    },
+    "console-mini": {
+      "description": "macOS 및 iOS Safari용 미니 웹 개발 도구입니다.",
+      "features": [
+        "요소(Elements): DOM 트리와 스타일 검사 및 편집",
+        "콘솔(Console): 로그 확인, 코드 테스트 및 객체 검사",
+        "요청(Requests): 현재 사이트의 모든 네트워크 요청 및 상세 정보 확인",
+        "저장소(Storage): 로컬 스토리지, 세션 스토리지 및 쿠키 확인",
+        "소스(Sources): 로드된 소스 파일 확인 및 파일·줄·열별 오류 찾기",
+        "시뮬레이터: iPhone, iPad 또는 사용자 지정 크기로 페이지 미리보기",
+        "iPhone, iPad 및 Mac용 단계별 Safari 확장 프로그램 설정 가이드"
+      ],
+      "shots": ["콘솔", "네트워크", "요소", "소스 (다크)"]
+    },
+    "url-editor-portable": {
+      "description": "프로토콜, 호스트, 포트, 경로, 매개변수 등 URL의 모든 구성 요소를 간편하게 확인하고 편집할 수 있습니다.",
+      "features": [
+        "위치(Location) 정보 확인 및 편집",
+        "매개변수 확인 및 편집",
+        "확인 및 편집 내용의 실시간 동기화",
+        "기록 저장 및 빠른 불러오기",
+        "iPhone, iPad 및 Mac용 단계별 Safari 확장 프로그램 설정 가이드"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "외부 의존성 없이 가볍고 초고속으로 동작하는 JSON 트리 미리보기 도구입니다.",
+      "features": [
+        "Java, TS, Go 등의 타입 선언 내보내기",
+        "트리 노드를 즉시 접고 펼치기",
+        "100% 네이티브 코드, 외부 라이브러리 없음",
+        "지연 로딩으로 대용량 파일도 원활하게 처리"
+      ],
+      "shots": ["트리", "접기", "복사", "테마 (다크)"]
+    },
+    "cashier-desk": {
+      "description": "iPad와 iPhone을 위한 빠르고 오프라인 우선으로 동작하는 POS, 주문 키오스크 및 주방 대기열 앱입니다.",
+      "features": [
+        "적응형 POS 레이아웃: iPad에서는 분할 화면 주문, iPhone에서는 간편한 결제 바 제공",
+        "고객 모드 및 관리자 모드 지원, Face ID 또는 암호 잠금으로 매장 관리 설정 보호",
+        "주문 번호, 탭하여 품목 체크, 빠른 메모, 수정 및 환불을 지원하는 실시간 주방 대기열",
+        "로컬 네트워크 기반 근거리 멀티 기기 동기화: 호스트 POS와 주방 디스플레이 또는 iPad 주문 키오스크 페어링",
+        "58mm 블루투스 ESC/POS 감열식 영수증 인쇄",
+        "맞춤 카테고리, 검색, 드래그 순서 변경, 실시간 재고 관리 및 AI 요리 사진 스튜디오를 갖춘 4:3 비주얼 메뉴 카드",
+        "매출 차트와 원탭 CSV 내보내기를 지원하는 원가, 일일 지출 및 순이익 장부"
+      ],
+      "shots": [
+        "탭하여 주문하고 빠르게 결제",
+        "근거리 기기와 동기화되는 실시간 주방 대기열",
+        "비주얼 메뉴와 실시간 재고 관리",
+        "매출 및 수익 차트",
+        "다크 모드에서 저장된 영수증"
+      ]
+    }
+  },
+  "updates": {
+    "title": "업데이트",
+    "description": "Prima Aestate 앱의 최신 릴리스 및 서버 측 업데이트 내역입니다.",
+    "intro": "Prima Aestate 앱의 최신 릴리스 및 서버 측 업데이트 내역입니다. 서버 업데이트는 App Store 버전 번호와 별도로 표시됩니다.",
+    "loadMore": "더 보기 (이전 {count}개)"
+  },
+  "changelog": {
+    "serverUpdate": "서버 업데이트",
+    "initialRelease": "초기 릴리스.",
+    "olderUpdates": "이전 업데이트 ({count})",
+    "olderVersions": "이전 버전 ({count})"
+  },
+  "feedback": {
+    "title": "제품 피드백",
+    "aboutLabel": "피드백 안내",
+    "intro": "제품 개선에 도움이 될 수 있도록 문제를 자세히 설명해 주세요. 감사합니다!",
+    "publicPrefix": "피드백은",
+    "publicStrong": "공개",
+    "publicMiddle": "이슈로",
+    "publicSuffix": "에 등록됩니다. 개인정보는 포함하지 마세요. 이슈에서 답변을 드리니, 해당 이슈를 북마크하거나 이 페이지에서 진행 상태를 확인하세요.",
+    "preferEmail": "이메일을 선호하시나요?",
+    "writeTo": "문의는",
+    "emailPrivate": "로 보내 주세요. 이메일은 비공개이며 저희만 확인할 수 있습니다.",
+    "application": "앱",
+    "chooseApplication": "앱을 선택하세요",
+    "otherApp": "기타",
+    "summary": "요약",
+    "summaryOptional": "선택 사항, 한 줄",
+    "summaryPlaceholder": "예: 일부 사이트에서 동영상이 여전히 자동 재생됩니다",
+    "description": "상세 설명",
+    "descriptionHint": "재현 단계, 오류 메시지, 앱 버전 등을 입력하고 스크린샷 링크가 있다면 함께 붙여 넣어 주세요…",
+    "descriptionPlaceholder": "문제를 설명해 주세요",
+    "couldNotSubmit": "제출할 수 없습니다",
+    "submit": "피드백 제출",
+    "submitting": "제출 중…",
+    "verifying": "확인 중…",
+    "thanks": "피드백을 보내 주셔서 감사합니다! 이슈 진행 상황은 여기에서 확인할 수 있습니다:",
+    "submitAnother": "다른 피드백 제출",
+    "history": "내 피드백 기록",
+    "colTitle": "제목",
+    "colState": "상태",
+    "colCreated": "등록일",
+    "colUpdated": "업데이트일",
+    "stateOpen": "진행 중",
+    "stateClosed": "완료",
+    "stateNotPlanned": "닫힘 (계획 없음)",
+    "errors": {
+      "captchaTimeout": "스팸 방지 확인 시간이 초과되었습니다. 다시 시도해 주세요.",
+      "captchaFailed": "스팸 방지 확인에 실패했습니다. 다시 시도하거나 이메일로 문의해 주세요.",
+      "captchaLoad": "스팸 방지 확인을 불러올 수 없습니다. 이 페이지의 콘텐츠 차단기를 비활성화한 후 새로고침해 주세요.",
+      "captchaSlow": "스팸 방지 확인에 시간이 너무 오래 걸립니다. 다시 시도해 주세요.",
+      "app": "앱을 선택해 주세요.",
+      "descriptionShort": "최소 {min}자 이상 입력해 주세요.",
+      "captcha": "스팸 방지 확인에 실패했거나 만료되었습니다. 다시 시도해 주세요.",
+      "rate_limited": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+      "descriptionRange": "상세 설명은 {min}–{max}자 사이여야 합니다.",
+      "upstream": "피드백 서비스를 일시적으로 이용할 수 없습니다. 나중에 다시 시도하거나 support@primaaestate.cloud로 이메일을 보내 주세요.",
+      "generic": "문제가 발생했습니다 (HTTP {status}). 다시 시도해 주세요.",
+      "network": "네트워크 오류가 발생했습니다. 연결 상태를 확인한 후 다시 시도해 주세요."
+    }
+  }
+}

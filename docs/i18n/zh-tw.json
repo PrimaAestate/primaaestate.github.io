@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate 為 Mac、iPhone、iPad 和 Safari 打造輕巧的 App。",
+    "homeTitleTemplate": "適用於 Mac、iPhone 和 Safari 的輕巧 App",
+    "homeDescription": "Prima Aestate 為 Mac、iPhone、iPad 和 Safari 打造輕巧的 App，包括 Aestate、NoMedia、Web Copilot、Console Mini 等。"
+  },
+  "theme": {
+    "home": "首頁",
+    "apps": "App",
+    "updates": "更新項目",
+    "contact": "聯絡我們",
+    "feedback": "意見回饋",
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. 保留一切權利。",
+    "lastUpdated": "更新日期",
+    "outline": "本頁內容",
+    "returnToTop": "回到頁首",
+    "menu": "選單",
+    "appearance": "外觀",
+    "language": "更改語言",
+    "previousPage": "上一頁",
+    "nextPage": "下一頁"
+  },
+  "home": {
+    "tagline": "適用於 Mac、iPhone、iPad 和 Safari 的輕巧 App。",
+    "appsHeading": "App",
+    "ossPrefix": "在找我們的開放原始碼專案嗎？請參閱",
+    "ossLink": "開放原始碼專案"
+  },
+  "app": {
+    "download": "在 App Store 下載",
+    "features": "功能",
+    "screenshots": "截圖",
+    "whatsNew": "新功能",
+    "iconAlt": "{name} 圖像",
+    "shotAlt": "{name} 截圖：{caption}",
+    "shotAltNumbered": "{name} 截圖 {n}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "適用於 iPhone、iPad、Mac 和 Apple TV 的網路工具，輕巧、穩定又易用，設計上盡量減少電池耗電。",
+      "features": [
+        "輕量代理伺服器，僅處理代理流量，盡量減少電池耗電",
+        "伺服器與訂閱項目：AnyTLS、VLESS、VMess、Trojan、Shadowsocks（REALITY / gRPC）",
+        "增強模式：可選擇讓 WebRTC（STUN/ICE）經由代理伺服器傳送",
+        "在裝置之間分享設定，或在區域網路上分享 HTTP 代理伺服器",
+        "在 iPhone、iPad、Mac 和 Apple TV 上透過捷徑與 Siri 控制連線、全域模式和 UDP Relay"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "移除 Safari 網頁上的影像和媒體，讓閱讀更清爽、更快速，也更省數據。",
+      "features": [
+        "移除網頁上的影像和媒體，讓內容更清爽",
+        "不載入媒體，節省數據用量",
+        "提升瀏覽速度"
+      ],
+      "shots": ["專注", "網站控制", "驗證碼允許列表", "深色模式"]
+    },
+    "web-copilot": {
+      "description": "讓 AI 接手瀏覽器：透過對話打開、分析和操作網頁。",
+      "features": [
+        "摘要你正在閱讀的網頁，並針對內容提問",
+        "直接在網頁上標示答案",
+        "描述任務，看著它在網頁上填寫表單、點按操作，每個步驟都會顯示，並提供停止按鈕",
+        "透過聊天打開、切換和整理標籤頁與視窗",
+        "iPhone、iPad 和 Mac 支援淺色與深色模式，並內建啟用 Safari 延伸功能的指南"
+      ],
+      "shots": [
+        "讀得更少，懂得更多。",
+        "向網頁提問，答案立即標亮。",
+        "說出任務，看它完成。",
+        "白天或夜晚，每個網頁都適用。"
+      ]
+    },
+    "hello-hero": {
+      "description": "跨越時空，與歷史人物、傳奇英雄和戲曲名角聊天。",
+      "features": [
+        "支援任何語言",
+        "在多個角色對話之間切換",
+        "語音聊天：按住說話、播放 / TTS",
+        "拷貝對話內容並查看對話時間"
+      ],
+      "shots": ["與英雄聊天", "按住說話，聆聽回覆", "切換英雄", "深色模式下的聊天記錄"]
+    },
+    "console-mini": {
+      "description": "適用於 macOS 和 iOS Safari 的迷你網頁開發工具。",
+      "features": [
+        "元素：檢查及編輯 DOM 樹與樣式",
+        "主控台：查看記錄、測試程式碼和檢查物件",
+        "請求：查看目前網站的每個請求與詳細資訊",
+        "儲存空間：查看本機、工作階段和 cookie 儲存空間",
+        "來源：查看已載入的原始碼檔案，依檔案、行和欄找出錯誤",
+        "模擬器：以 iPhone、iPad 或自訂尺寸預覽網頁",
+        "在 iPhone、iPad 和 Mac 上引導設定 Safari 延伸功能"
+      ],
+      "shots": ["主控台", "網路", "元素", "來源（深色）"]
+    },
+    "url-editor-portable": {
+      "description": "輕鬆查看和編輯 URL 的每個部分：通訊協定、主機、連接埠、路徑和參數。",
+      "features": [
+        "查看和編輯位置資訊",
+        "查看和編輯參數",
+        "查看和編輯時即時同步",
+        "儲存並快速取回歷史記錄",
+        "在 iPhone、iPad 和 Mac 上引導設定 Safari 延伸功能"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "輕巧、極速的 JSON 樹狀預覽工具，不依賴任何外部套件。",
+      "features": [
+        "匯出 Java、TS、Go 等語言的型別宣告",
+        "即時收合和展開樹狀節點",
+        "100% 原生程式碼，零外部函式庫",
+        "以延遲載入處理大型檔案"
+      ],
+      "shots": ["樹狀結構", "收合", "拷貝", "主題（深色）"]
+    },
+    "cashier-desk": {
+      "description": "適用於 iPad 和 iPhone 的快速、離線優先 POS、點餐機與廚房叫號 App。",
+      "features": [
+        "自適應 POS 版面：iPad 分割畫面點餐，iPhone 精簡結帳列",
+        "顧客與商家模式，以 Face ID 或密碼鎖定保護後台設定",
+        "即時廚房佇列，含訂單編號、點按勾選品項、快速備註、編輯和退款",
+        "透過區域網路在鄰近多部裝置間同步：將主機 POS 與廚房顯示器或 iPad 點餐機配對",
+        "58mm 藍牙 ESC/POS 熱感收據列印",
+        "4:3 視覺化菜單卡片，支援自訂類別、搜尋、拖移排序、即時庫存控管和 AI 菜色攝影棚",
+        "成本、每日支出和淨利帳本，附營收圖表和一鍵 CSV 匯出"
+      ],
+      "shots": [
+        "點按點餐，快速結帳",
+        "即時廚房佇列，鄰近同步",
+        "視覺化菜單與即時庫存控管",
+        "營收與利潤圖表",
+        "深色模式下的已儲存收據"
+      ]
+    }
+  },
+  "updates": {
+    "title": "更新項目",
+    "description": "Prima Aestate App 的版本發布與伺服器端更新，由新到舊排列。",
+    "intro": "Prima Aestate 各款 App 的最新版本發布與伺服器端更新。伺服器更新與 App Store 版本號碼分開列出。",
+    "loadMore": "載入更多（還有 {count} 則較舊項目）"
+  },
+  "changelog": {
+    "serverUpdate": "伺服器更新",
+    "initialRelease": "首次發布。",
+    "olderUpdates": "較舊的更新項目（{count}）",
+    "olderVersions": "較舊的版本（{count}）"
+  },
+  "feedback": {
+    "title": "產品意見回饋",
+    "aboutLabel": "關於意見回饋",
+    "intro": "請詳細描述問題，協助我們改進產品。謝謝！",
+    "publicPrefix": "意見回饋會以",
+    "publicStrong": "公開",
+    "publicMiddle": "議題的形式發布在",
+    "publicSuffix": "。請勿填寫個人資訊。我們會在該議題中跟進，你可以將它加入書籤，或回到本頁查看狀態。",
+    "preferEmail": "偏好使用電子郵件？",
+    "writeTo": "請寄信至",
+    "emailPrivate": "。電子郵件內容不公開，只有我們看得到。",
+    "application": "App",
+    "chooseApplication": "請選擇 App",
+    "otherApp": "其他",
+    "summary": "摘要",
+    "summaryOptional": "選填，一行即可",
+    "summaryPlaceholder": "例如：部分網站上的影片仍會自動播放",
+    "description": "問題描述",
+    "descriptionHint": "操作步驟、錯誤訊息、App 版本；如有截圖連結請貼上…",
+    "descriptionPlaceholder": "描述問題",
+    "couldNotSubmit": "無法送出",
+    "submit": "送出意見回饋",
+    "submitting": "正在送出⋯",
+    "verifying": "正在驗證⋯",
+    "thanks": "感謝你的意見回饋！問題的處理進度會顯示在這裡：",
+    "submitAnother": "再送出一則",
+    "history": "你的意見回饋記錄",
+    "colTitle": "標題",
+    "colState": "狀態",
+    "colCreated": "建立時間",
+    "colUpdated": "更新時間",
+    "stateOpen": "處理中",
+    "stateClosed": "已關閉",
+    "stateNotPlanned": "已關閉（不列入計畫）",
+    "errors": {
+      "captchaTimeout": "防垃圾訊息驗證逾時。請再試一次。",
+      "captchaFailed": "防垃圾訊息驗證失敗。請再試一次，或改用電子郵件與我們聯絡。",
+      "captchaLoad": "無法載入防垃圾訊息驗證。請為本頁停用內容阻擋器，然後重新載入。",
+      "captchaSlow": "防垃圾訊息驗證花費時間過長。請再試一次。",
+      "app": "請選擇 App。",
+      "descriptionShort": "請至少輸入 {min} 個字元。",
+      "captcha": "防垃圾訊息驗證失敗或已過期。請再試一次。",
+      "rate_limited": "送出次數過多。請稍候一分鐘再試一次。",
+      "descriptionRange": "問題描述必須為 {min} 至 {max} 個字元。",
+      "upstream": "我們的意見回饋服務暫時無法使用。請稍後再試，或寄信至 support@primaaestate.cloud。",
+      "generic": "發生錯誤（HTTP {status}）。請再試一次。",
+      "network": "網路錯誤。請檢查你的連線，然後再試一次。"
+    }
+  }
+}

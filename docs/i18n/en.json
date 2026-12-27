@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate makes lightweight apps for Mac, iPhone, iPad and Safari.",
+    "homeTitleTemplate": "Lightweight apps for Mac, iPhone and Safari",
+    "homeDescription": "Prima Aestate makes lightweight apps for Mac, iPhone, iPad and Safari, including Aestate, NoMedia, Web Copilot, Console Mini and more."
+  },
+  "theme": {
+    "home": "Home",
+    "apps": "Apps",
+    "updates": "Updates",
+    "contact": "Contact Us",
+    "feedback": "Feedback",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. All rights reserved.",
+    "lastUpdated": "Updated Date",
+    "outline": "On this page",
+    "returnToTop": "Return to top",
+    "menu": "Menu",
+    "appearance": "Appearance",
+    "language": "Change language",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "home": {
+    "tagline": "Lightweight apps for Mac, iPhone, iPad and Safari.",
+    "appsHeading": "Apps",
+    "ossPrefix": "Looking for our open-source projects? See",
+    "ossLink": "Open source projects"
+  },
+  "app": {
+    "download": "Download on the App Store",
+    "features": "Features",
+    "screenshots": "Screenshots",
+    "whatsNew": "What's New",
+    "iconAlt": "{name} icon",
+    "shotAlt": "{name} screenshot: {caption}",
+    "shotAltNumbered": "{name} screenshot {n}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "A lightweight, stable and easy-to-use network tool for iPhone, iPad, Mac and Apple TV, designed to minimize battery drain.",
+      "features": [
+        "Lightweight proxy that handles only proxy traffic to minimize battery drain",
+        "Servers and subscriptions: AnyTLS, VLESS, VMess, Trojan, Shadowsocks (REALITY / gRPC)",
+        "Enhanced Mode: optionally route WebRTC (STUN/ICE) through the proxy",
+        "Share configuration across devices, or an HTTP proxy on your LAN",
+        "Shortcuts and Siri for connect, Global Mode, and UDP Relay — on iPhone, iPad, Mac, and Apple TV"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "Remove images and media from Safari pages for cleaner, faster, data-saving reading.",
+      "features": [
+        "Removes images and media from web pages so content is cleaner",
+        "Saves data by not loading media",
+        "Improves browsing speed"
+      ],
+      "shots": ["Focus", "Website control", "Captcha allowlist", "Dark mode"]
+    },
+    "web-copilot": {
+      "description": "Let AI take over the browser: open, analyze and manipulate web pages through dialogue.",
+      "features": [
+        "Summarize the page you're reading and ask questions about it",
+        "Highlight answers right on the page",
+        "Describe a task and watch it fill in forms and click through the page, with each step shown and a Stop button",
+        "Open, switch and organize tabs and windows by chat",
+        "Light and dark mode on iPhone, iPad and Mac, with a built-in guide for turning on the Safari extension"
+      ],
+      "shots": [
+        "Read less. Know more.",
+        "Ask the page. Answers, lit up.",
+        "Say the task. Watch it work.",
+        "Day or night. On every page."
+      ]
+    },
+    "hello-hero": {
+      "description": "Chat across time with historical figures, legendary heroes and opera stars.",
+      "features": [
+        "Supports any language",
+        "Switch between multiple role dialogues",
+        "Voice chat: hold to talk, playback / TTS",
+        "Copy dialogue content and view dialogue time"
+      ],
+      "shots": ["Chat with a hero", "Hold to talk, hear them reply", "Switch heroes", "Chat history in dark mode"]
+    },
+    "console-mini": {
+      "description": "A mini web development tool for macOS and iOS Safari.",
+      "features": [
+        "Elements: inspect and edit the DOM tree and styles",
+        "Console: view logs, test code and inspect objects",
+        "Requests: see every request of the current site with details",
+        "Storage: view local, session and cookie storage",
+        "Sources: view loaded source files and find errors by file, line and column",
+        "Simulator: preview pages at iPhone, iPad or custom sizes",
+        "Guided Safari extension setup on iPhone, iPad and Mac"
+      ],
+      "shots": ["Console", "Network", "Elements", "Sources (dark)"]
+    },
+    "url-editor-portable": {
+      "description": "Easily view and edit every part of a URL: protocol, host, port, path and parameters.",
+      "features": [
+        "View and edit location information",
+        "View and edit parameters",
+        "Real-time synchronization while viewing and editing",
+        "Save and quickly retrieve history",
+        "Guided Safari extension setup on iPhone, iPad and Mac"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "A lightweight, blazing-fast JSON tree previewer with no external dependencies.",
+      "features": [
+        "Export type declarations for Java, TS, Go and more",
+        "Instantly collapse and expand tree nodes",
+        "100% native code, zero external libraries",
+        "Handles large files with lazy loading"
+      ],
+      "shots": ["Tree", "Fold", "Copy", "Themes (dark)"]
+    },
+    "cashier-desk": {
+      "description": "A fast, offline-first POS, ordering kiosk, and kitchen queue app for iPad and iPhone.",
+      "features": [
+        "Adaptive POS layout: split-screen ordering on iPad and streamlined checkout bar on iPhone",
+        "Customer & Merchant modes with Face ID or passcode lock to protect back-office settings",
+        "Live kitchen queue with order numbers, tap-to-check items, quick notes, edit, and refund",
+        "Nearby multi-device sync over local network: pair a host POS with Kitchen Displays or iPad Ordering Kiosks",
+        "58mm Bluetooth ESC/POS thermal receipt printing",
+        "Visual 4:3 menu cards with custom categories, search, drag-to-reorder, live stock control, and AI dish photo studio",
+        "Cost, daily expense, and net profit ledger with revenue charts and one-tap CSV export"
+      ],
+      "shots": [
+        "Tap to order, check out fast",
+        "Live kitchen queue, synced nearby",
+        "Visual menu and live stock control",
+        "Revenue and profit charts",
+        "Saved receipts in dark mode"
+      ]
+    }
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "App releases and server-side updates for Prima Aestate apps, newest first.",
+    "intro": "Latest app releases and server-side updates across Prima Aestate apps. Server updates are listed separately from App Store version numbers.",
+    "loadMore": "Load more ({count} older)"
+  },
+  "changelog": {
+    "serverUpdate": "Server update",
+    "initialRelease": "Initial release.",
+    "olderUpdates": "Older updates ({count})",
+    "olderVersions": "Older versions ({count})"
+  },
+  "feedback": {
+    "title": "Product Feedback",
+    "aboutLabel": "About feedback",
+    "intro": "Please describe the issue in detail so we can improve the product. Thank you!",
+    "publicPrefix": "Feedback is posted as a",
+    "publicStrong": "public",
+    "publicMiddle": "issue on",
+    "publicSuffix": ". Please don't include personal information. We'll follow up in the issue — bookmark it or check this page for status.",
+    "preferEmail": "Prefer email?",
+    "writeTo": "Write to",
+    "emailPrivate": ". Email is private — only we see it.",
+    "application": "Application",
+    "chooseApplication": "Please choose an application",
+    "otherApp": "Other",
+    "summary": "Summary",
+    "summaryOptional": "Optional, one line",
+    "summaryPlaceholder": "e.g. Videos still autoplay on some sites",
+    "description": "Description",
+    "descriptionHint": "Steps, error messages, app version; paste a screenshot link if you have one…",
+    "descriptionPlaceholder": "Describe the issue",
+    "couldNotSubmit": "Could not submit",
+    "submit": "Submit Feedback",
+    "submitting": "Submitting…",
+    "verifying": "Verifying…",
+    "thanks": "Thanks for your feedback! Progress on the issue will be shown here:",
+    "submitAnother": "Submit another",
+    "history": "Your feedback history",
+    "colTitle": "Title",
+    "colState": "State",
+    "colCreated": "Created",
+    "colUpdated": "Updated",
+    "stateOpen": "open",
+    "stateClosed": "closed",
+    "stateNotPlanned": "closed (not planned)",
+    "errors": {
+      "captchaTimeout": "The anti-spam check timed out. Please try again.",
+      "captchaFailed": "The anti-spam check failed. Please try again, or email us instead.",
+      "captchaLoad": "Could not load the anti-spam check. Please disable content blockers for this page and reload.",
+      "captchaSlow": "The anti-spam check is taking too long. Please try again.",
+      "app": "Please choose an application.",
+      "descriptionShort": "Please write at least {min} characters.",
+      "captcha": "The anti-spam check failed or expired. Please try again.",
+      "rate_limited": "Too many submissions. Please wait a minute and try again.",
+      "descriptionRange": "Description must be {min}–{max} characters.",
+      "upstream": "Our feedback service is temporarily unavailable. Please try again later, or email support@primaaestate.cloud.",
+      "generic": "Something went wrong (HTTP {status}). Please try again.",
+      "network": "Network error. Please check your connection and try again."
+    }
+  }
+}

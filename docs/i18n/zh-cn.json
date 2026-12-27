@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate 为 Mac、iPhone、iPad 和 Safari 打造轻量级 App。",
+    "homeTitleTemplate": "适用于 Mac、iPhone 和 Safari 的轻量级 App",
+    "homeDescription": "Prima Aestate 为 Mac、iPhone、iPad 和 Safari 打造轻量级 App，包括 Aestate、NoMedia、Web Copilot、Console Mini 等。"
+  },
+  "theme": {
+    "home": "首页",
+    "apps": "App",
+    "updates": "更新",
+    "contact": "联系我们",
+    "feedback": "反馈",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. 保留所有权利。",
+    "lastUpdated": "更新日期",
+    "outline": "本页内容",
+    "returnToTop": "返回顶部",
+    "menu": "菜单",
+    "appearance": "外观",
+    "language": "更改语言",
+    "previousPage": "上一页",
+    "nextPage": "下一页"
+  },
+  "home": {
+    "tagline": "适用于 Mac、iPhone、iPad 和 Safari 的轻量级 App。",
+    "appsHeading": "App",
+    "ossPrefix": "想了解我们的开源项目？请查看",
+    "ossLink": "开源项目"
+  },
+  "app": {
+    "download": "在 App Store 下载",
+    "features": "功能",
+    "screenshots": "截屏",
+    "whatsNew": "新功能",
+    "iconAlt": "{name} 图标",
+    "shotAlt": "{name} 截屏：{caption}",
+    "shotAltNumbered": "{name} 截屏 {n}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "适用于 iPhone、iPad、Mac 和 Apple TV 的轻量、稳定、易用的网络工具，旨在尽量减少电池消耗。",
+      "features": [
+        "轻量级代理，仅处理代理流量，尽量减少电池消耗",
+        "服务器与订阅：AnyTLS、VLESS、VMess、Trojan、Shadowsocks（REALITY / gRPC）",
+        "增强模式：可选择让 WebRTC（STUN/ICE）通过代理路由",
+        "在设备间共享配置，或在局域网内共享 HTTP 代理",
+        "在 iPhone、iPad、Mac 和 Apple TV 上通过快捷指令和 Siri 控制连接、全局模式和 UDP 中继"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "移除 Safari 浏览器页面中的图片和媒体，让阅读更清爽、更快速、更省流量。",
+      "features": [
+        "移除网页中的图片和媒体，让内容更清爽",
+        "不加载媒体，节省流量",
+        "提升浏览速度"
+      ],
+      "shots": ["专注", "网站控制", "验证码允许列表", "深色模式"]
+    },
+    "web-copilot": {
+      "description": "让 AI 接管浏览器：通过对话打开、分析和操作网页。",
+      "features": [
+        "总结正在阅读的页面，并就页面内容提问",
+        "直接在页面上高亮显示答案",
+        "描述任务，即可看着它在页面中填写表单、完成点按，每一步都清晰显示，并提供停止按钮",
+        "通过聊天打开、切换和整理标签页与窗口",
+        "在 iPhone、iPad 和 Mac 上支持浅色与深色模式，并内置 Safari 浏览器扩展启用指南"
+      ],
+      "shots": [
+        "少读一些，多懂一点。",
+        "向页面提问，答案即刻高亮。",
+        "说出任务，看它完成。",
+        "无论昼夜，每个页面皆可用。"
+      ]
+    },
+    "hello-hero": {
+      "description": "穿越时空，与历史人物、传奇英雄和戏曲名角对话。",
+      "features": [
+        "支持任何语言",
+        "在多个角色对话之间切换",
+        "语音聊天：按住说话、回放 / 文字转语音",
+        "拷贝对话内容并查看对话时间"
+      ],
+      "shots": ["与英雄对话", "按住说话，聆听回复", "切换英雄", "深色模式下的聊天记录"]
+    },
+    "console-mini": {
+      "description": "适用于 macOS 和 iOS Safari 浏览器的迷你网页开发工具。",
+      "features": [
+        "元素：检查和编辑 DOM 树与样式",
+        "控制台：查看日志、测试代码和检查对象",
+        "请求：查看当前网站的每个请求及其详情",
+        "存储：查看本地存储、会话存储和 Cookie",
+        "源代码：查看已加载的源文件，按文件、行和列定位错误",
+        "模拟器：以 iPhone、iPad 或自定义尺寸预览页面",
+        "在 iPhone、iPad 和 Mac 上引导设置 Safari 浏览器扩展"
+      ],
+      "shots": ["控制台", "网络", "元素", "源代码（深色）"]
+    },
+    "url-editor-portable": {
+      "description": "轻松查看和编辑 URL 的每个部分：协议、主机、端口、路径和参数。",
+      "features": [
+        "查看和编辑位置信息",
+        "查看和编辑参数",
+        "查看和编辑时实时同步",
+        "存储历史记录并快速取回",
+        "在 iPhone、iPad 和 Mac 上引导设置 Safari 浏览器扩展"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "轻量、极速、无外部依赖的 JSON 树形预览工具。",
+      "features": [
+        "导出 Java、TS、Go 等语言的类型声明",
+        "即时折叠和展开树节点",
+        "100% 原生代码，零外部库",
+        "通过懒加载处理大文件"
+      ],
+      "shots": ["树形视图", "折叠", "拷贝", "主题（深色）"]
+    },
+    "cashier-desk": {
+      "description": "适用于 iPad 和 iPhone 的快速、离线优先的收银、自助点餐和后厨排单 App。",
+      "features": [
+        "自适应收银布局：iPad 上分屏点餐，iPhone 上使用简洁的结账栏",
+        "顾客与商家模式，可用面容 ID 或密码锁定，保护后台设置",
+        "实时后厨队列，支持订单号、点按勾选菜品、快速备注、编辑和退款",
+        "通过本地网络进行附近多设备同步：将主收银机与后厨显示屏或 iPad 自助点餐机配对",
+        "58mm 蓝牙 ESC/POS 热敏小票打印",
+        "4:3 图片菜单卡片，支持自定义类别、搜索、拖移排序、实时库存控制和 AI 菜品摄影工作室",
+        "成本、每日支出和净利润账本，含营收图表和一键 CSV 导出"
+      ],
+      "shots": [
+        "点按下单，快速结账",
+        "实时后厨队列，附近设备同步",
+        "图片菜单与实时库存控制",
+        "营收与利润图表",
+        "深色模式下的已存储收据"
+      ]
+    }
+  },
+  "updates": {
+    "title": "更新",
+    "description": "Prima Aestate App 的版本发布和服务器端更新，按时间从新到旧排列。",
+    "intro": "Prima Aestate 各 App 的最新版本发布和服务器端更新。服务器更新与 App Store 版本号分开列出。",
+    "loadMore": "载入更多（还有 {count} 条更早的更新）"
+  },
+  "changelog": {
+    "serverUpdate": "服务器更新",
+    "initialRelease": "首次发布。",
+    "olderUpdates": "更早的更新（{count}）",
+    "olderVersions": "更早的版本（{count}）"
+  },
+  "feedback": {
+    "title": "产品反馈",
+    "aboutLabel": "关于反馈",
+    "intro": "请详细描述问题，以便我们改进产品。谢谢！",
+    "publicPrefix": "反馈将以",
+    "publicStrong": "公开",
+    "publicMiddle": "议题的形式发布在",
+    "publicSuffix": "。请勿包含个人信息。我们会在该议题中跟进，请将其加入书签，或回到本页查看状态。",
+    "preferEmail": "更喜欢用电子邮件？",
+    "writeTo": "发送邮件至",
+    "emailPrivate": "。电子邮件不公开，仅我们可见。",
+    "application": "App",
+    "chooseApplication": "请选择 App",
+    "otherApp": "其他",
+    "summary": "摘要",
+    "summaryOptional": "选填，一行即可",
+    "summaryPlaceholder": "例如：部分网站上的视频仍会自动播放",
+    "description": "描述",
+    "descriptionHint": "操作步骤、错误信息、App 版本；如有截屏链接，请一并粘贴…",
+    "descriptionPlaceholder": "描述问题",
+    "couldNotSubmit": "无法提交",
+    "submit": "提交反馈",
+    "submitting": "正在提交…",
+    "verifying": "正在验证…",
+    "thanks": "感谢你的反馈！问题处理进展将显示在这里：",
+    "submitAnother": "再提交一条",
+    "history": "你的反馈记录",
+    "colTitle": "标题",
+    "colState": "状态",
+    "colCreated": "创建时间",
+    "colUpdated": "更新时间",
+    "stateOpen": "处理中",
+    "stateClosed": "已关闭",
+    "stateNotPlanned": "已关闭（不计划处理）",
+    "errors": {
+      "captchaTimeout": "反垃圾信息验证超时。请重试。",
+      "captchaFailed": "反垃圾信息验证失败。请重试，或改用电子邮件联系我们。",
+      "captchaLoad": "无法载入反垃圾信息验证。请为本页面停用内容拦截器，然后重新载入。",
+      "captchaSlow": "反垃圾信息验证耗时过长。请重试。",
+      "app": "请选择 App。",
+      "descriptionShort": "请至少输入 {min} 个字符。",
+      "captcha": "反垃圾信息验证失败或已过期。请重试。",
+      "rate_limited": "提交次数过多。请等待一分钟后重试。",
+      "descriptionRange": "描述必须为 {min}–{max} 个字符。",
+      "upstream": "反馈服务暂时不可用。请稍后重试，或发送邮件至 support@primaaestate.cloud。",
+      "generic": "出了点问题（HTTP {status}）。请重试。",
+      "network": "网络错误。请检查网络连接后重试。"
+    }
+  }
+}

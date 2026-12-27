@@ -1,42 +1,41 @@
 <template>
   <div class="form">
-    <h1 style="text-align: center">Product Feedback</h1>
+    <h1 style="text-align: center">{{ t.title }}</h1>
 
 
-    <section class="intro tip custom-block" aria-label="About feedback">
-      <p>Please describe the issue in detail so we can improve the product. Thank you!</p>
-      <p class="text-secondary">Feedback is posted as a <strong>public</strong> issue on
-        <a href="https://github.com/PrimaAestate/feedback" target="_blank" rel="noopener">GitHub</a>.
-        Please don't include personal information. We'll follow up in the issue — bookmark it or check this page for status.</p>
-      <p class="text-secondary"><strong>Prefer email?</strong> Write to
-        <a :href="mailto">support@primaaestate.cloud</a>. Email is private — only we see it.</p>
+    <section class="intro tip custom-block" :aria-label="t.aboutLabel">
+      <p>{{ t.intro }}</p>
+      <p class="text-secondary">{{ t.publicPrefix }} <strong>{{ t.publicStrong }}</strong> {{ t.publicMiddle }}
+        <a href="https://github.com/PrimaAestate/feedback" target="_blank" rel="noopener">GitHub</a>{{ t.publicSuffix }}</p>
+      <p class="text-secondary"><strong>{{ t.preferEmail }}</strong> {{ t.writeTo }}
+        <a :href="mailto">support@primaaestate.cloud</a>{{ t.emailPrivate }}</p>
     </section>
 
     <form v-if="!success" novalidate @submit.prevent="submit" @reset.prevent="resetForm">
       <div class="form-item">
-        <label for="fb-app">Application <span aria-hidden="true">*</span></label>
+        <label for="fb-app">{{ t.application }} <span aria-hidden="true">*</span></label>
         <select id="fb-app" v-model="model.app" name="app" required
                 :class="{ 'is-placeholder': !model.app }"
                 :aria-invalid="!!errors.app" :aria-describedby="errors.app ? 'fb-app-err' : undefined">
-          <option value="" disabled>Please choose an application</option>
-          <option v-for="a in APPS" :key="a.slug" :value="a.slug">{{ a.name }}</option>
+          <option value="" disabled>{{ t.chooseApplication }}</option>
+          <option v-for="a in APPS" :key="a.slug" :value="a.slug">{{ a.slug === 'other' ? t.otherApp : a.name }}</option>
         </select>
         <p v-if="errors.app" id="fb-app-err" class="field-error">{{ errors.app }}</p>
       </div>
 
       <div class="form-item">
-        <label for="fb-summary" class="row">Summary <small class="text-secondary">Optional, one line</small></label>
+        <label for="fb-summary" class="row">{{ t.summary }} <small class="text-secondary">{{ t.summaryOptional }}</small></label>
         <input id="fb-summary" v-model="model.summary" name="summary" type="text" :maxlength="LIMITS.summaryMax"
-               placeholder="e.g. Videos still autoplay on some sites" />
+               :placeholder="t.summaryPlaceholder" />
       </div>
 
       <div class="form-item">
         <label for="fb-desc" class="row">
-          <span>Description <span aria-hidden="true">*</span></span>
-          <small id="fb-desc-hint" class="text-secondary">Steps, error messages, app version; paste a screenshot link if you have one… ({{ model.description.trim().length }}/{{ LIMITS.descMax }})</small>
+          <span>{{ t.description }} <span aria-hidden="true">*</span></span>
+          <small id="fb-desc-hint" class="text-secondary">{{ t.descriptionHint }} ({{ model.description.trim().length }}/{{ LIMITS.descMax }})</small>
         </label>
         <textarea id="fb-desc" v-model="model.description" name="description" rows="6" required
-                  :maxlength="LIMITS.descMax" placeholder="Describe the issue"
+                  :maxlength="LIMITS.descMax" :placeholder="t.descriptionPlaceholder"
                   :aria-invalid="!!errors.description"
                   :aria-describedby="errors.description ? 'fb-desc-hint fb-desc-err' : 'fb-desc-hint'" />
         <p v-if="errors.description" id="fb-desc-err" class="field-error">{{ errors.description }}</p>
@@ -48,7 +47,7 @@
       <div class="form-item">
         <div role="alert" aria-live="assertive">
           <div v-if="error" class="warning custom-block">
-            <p class="custom-block-title">Could not submit</p>
+            <p class="custom-block-title">{{ t.couldNotSubmit }}</p>
             <p>{{ error }}</p>
           </div>
         </div>
@@ -56,26 +55,26 @@
         <div ref="turnstileEl" class="turnstile"></div>
         <p v-if="errors.captcha" class="field-error" role="alert">{{ errors.captcha }}</p>
         <button class="submit" type="submit" :disabled="loading || verifying" :aria-busy="loading || verifying">
-          {{ loading ? 'Submitting…' : verifying ? 'Verifying…' : 'Submit Feedback' }}
+          {{ loading ? t.submitting : verifying ? t.verifying : t.submit }}
         </button>
       </div>
     </form>
 
     <div v-else class="tip custom-block" role="status" aria-live="polite" style="text-align: center">
-      <p class="custom-block-title">Thanks for your feedback! Progress on the issue will be shown here:</p>
+      <p class="custom-block-title">{{ t.thanks }}</p>
       <p><a :href="success.url" target="_blank" rel="noopener">#{{ success.number }} {{ success.title }}</a></p>
-      <p><button type="button" class="clear-btn" @click="another">Submit another</button></p>
+      <p><button type="button" class="clear-btn" @click="another">{{ t.submitAnother }}</button></p>
     </div>
 
     <section v-if="history.length" class="history" aria-labelledby="fb-history-title">
-      <h2 id="fb-history-title">Your feedback history</h2>
+      <h2 id="fb-history-title">{{ t.history }}</h2>
       <table>
         <thead>
           <tr>
-            <th scope="col">Title</th>
-            <th scope="col">State</th>
-            <th scope="col">Created</th>
-            <th scope="col">Updated</th>
+            <th scope="col">{{ t.colTitle }}</th>
+            <th scope="col">{{ t.colState }}</th>
+            <th scope="col">{{ t.colCreated }}</th>
+            <th scope="col">{{ t.colUpdated }}</th>
           </tr>
         </thead>
         <tbody>
@@ -94,6 +93,11 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import APPS from '../data/apps.json';
+import { LOCALES, format } from '../i18n/locales.js';
+
+const props = defineProps<{ locale: string; t: any }>();
+const t = props.t;
+const lang = LOCALES.find((l) => l.code === props.locale)!.lang;
 
 const API = 'https://feedback.primaaestate.cloud';
 const TURNSTILE_SITEKEY = '0x4AAAAAAFXStiWWE__8dGzp';
@@ -123,8 +127,8 @@ const mailto = computed(() => {
   const name = APPS.find((a) => a.slug === model.app)?.name;
   return `mailto:support@primaaestate.cloud?subject=${encodeURIComponent(`[Feedback]${name ? ' ' + name : ''}`)}`;
 });
-const fmt = (d: string) => (d ? new Date(d).toLocaleString() : '');
-const stateLabel = (i: Issue) => (i.state === 'closed' ? (i.state_reason === 'not_planned' ? 'closed (not planned)' : 'closed') : i.state || 'open');
+const fmt = (d: string) => (d ? new Date(d).toLocaleString(lang) : '');
+const stateLabel = (i: Issue) => (i.state === 'closed' ? (i.state_reason === 'not_planned' ? t.stateNotPlanned : t.stateClosed) : t.stateOpen);
 const saveHistory = () => localStorage.setItem(HISTORY_KEY, JSON.stringify(history.value));
 
 // ---------- Turnstile ----------
@@ -144,19 +148,20 @@ async function renderTurnstile() {
   await nextTick();
   if (!turnstileEl.value) return;
   try {
-    const t = await loadTurnstile();
+    const turnstile = await loadTurnstile();
     token = '';
-    widgetId = t.render(turnstileEl.value, {
+    widgetId = turnstile.render(turnstileEl.value, {
       sitekey: TURNSTILE_SITEKEY,
       action: 'feedback',
       appearance: 'interaction-only',
       callback: onToken,
       'expired-callback': () => { token = ''; resetTurnstile(); },
-      'timeout-callback': () => onTurnstileFail('The anti-spam check timed out. Please try again.'),
-      'error-callback': () => { onTurnstileFail('The anti-spam check failed. Please try again, or email us instead.'); return true; },
+      'timeout-callback': () => onTurnstileFail(t.errors.captchaTimeout),
+      'error-callback': () => { onTurnstileFail(t.errors.captchaFailed); return true; },
+      language: lang.toLowerCase(),
     });
   } catch {
-    errors.captcha = 'Could not load the anti-spam check. Please disable content blockers for this page and reload.';
+    errors.captcha = t.errors.captchaLoad;
   }
 }
 function resetTurnstile() {
@@ -237,9 +242,9 @@ function resetForm() {
 
 function validate(): boolean {
   for (const k of Object.keys(errors)) delete errors[k];
-  if (!model.app) errors.app = 'Please choose an application.';
+  if (!model.app) errors.app = t.errors.app;
   const d = model.description.trim().length;
-  if (d < LIMITS.descMin) errors.description = `Please write at least ${LIMITS.descMin} characters.`;
+  if (d < LIMITS.descMin) errors.description = format(t.errors.descriptionShort, { min: LIMITS.descMin });
   const first = Object.keys(errors)[0];
   if (first) {
     const id = { app: 'fb-app', description: 'fb-desc', }[first];
@@ -250,11 +255,11 @@ function validate(): boolean {
 }
 
 const MESSAGES: Record<string, string> = {
-  captcha: 'The anti-spam check failed or expired. Please try again.',
-  rate_limited: 'Too many submissions. Please wait a minute and try again.',
-  app: 'Please choose an application.',
-  description: `Description must be ${LIMITS.descMin}–${LIMITS.descMax} characters.`,
-  upstream: 'Our feedback service is temporarily unavailable. Please try again later, or email support@primaaestate.cloud.',
+  captcha: t.errors.captcha,
+  rate_limited: t.errors.rate_limited,
+  app: t.errors.app,
+  description: format(t.errors.descriptionRange, { min: LIMITS.descMin, max: LIMITS.descMax }),
+  upstream: t.errors.upstream,
 };
 
 async function submit() {
@@ -263,7 +268,7 @@ async function submit() {
   if (!token) {
     // token not ready yet: show "Verifying…" and submit automatically once it arrives
     verifying.value = true;
-    verifyTimer = window.setTimeout(() => onTurnstileFail('The anti-spam check is taking too long. Please try again.'), 30_000);
+    verifyTimer = window.setTimeout(() => onTurnstileFail(t.errors.captchaSlow), 30_000);
     return;
   }
   const fd = new FormData();
@@ -277,7 +282,7 @@ async function submit() {
   try {
     const r = await fetch(`${API}/feedback`, { method: 'POST', body: fd });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(MESSAGES[j.error] || `Something went wrong (HTTP ${r.status}). Please try again.`);
+    if (!r.ok || !j.ok) throw new Error(MESSAGES[j.error] || format(t.errors.generic, { status: r.status }));
     const name = APPS.find((a) => a.slug === model.app)?.name;
     const title = `[${name}] ${model.summary.trim() || model.description.trim().slice(0, 80)}`;
     if (j.number) {
@@ -290,7 +295,7 @@ async function submit() {
     success.value = { number: j.number, url: j.url, title };
     resetForm();
   } catch (e: any) {
-    error.value = e?.message || 'Network error. Please check your connection and try again.';
+    error.value = e instanceof TypeError ? t.errors.network : e?.message || t.errors.network;
     resetTurnstile();
   } finally {
     loading.value = false;

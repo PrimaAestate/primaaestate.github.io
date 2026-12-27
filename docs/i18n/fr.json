@@ -1,0 +1,202 @@
+{
+  "site": {
+    "description": "Prima Aestate crée des apps légères pour Mac, iPhone, iPad et Safari.",
+    "homeTitleTemplate": "Apps légères pour Mac, iPhone et Safari",
+    "homeDescription": "Prima Aestate crée des apps légères pour Mac, iPhone, iPad et Safari, notamment Aestate, NoMedia, Web Copilot, Console Mini et bien plus encore."
+  },
+  "theme": {
+    "home": "Accueil",
+    "apps": "Apps",
+    "updates": "Mises à jour",
+    "contact": "Nous contacter",
+    "feedback": "Commentaires",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "copyright": "Copyright © 2016-{year} Prima Aestate LLC. Tous droits réservés.",
+    "lastUpdated": "Dernière mise à jour",
+    "outline": "Sur cette page",
+    "returnToTop": "Haut de page",
+    "menu": "Menu",
+    "appearance": "Apparence",
+    "language": "Changer de langue",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
+  },
+  "home": {
+    "tagline": "Des apps légères pour Mac, iPhone, iPad et Safari.",
+    "appsHeading": "Apps",
+    "ossPrefix": "Vous cherchez nos projets open source ? Voir",
+    "ossLink": "Projets open source"
+  },
+  "app": {
+    "download": "Télécharger dans l'App Store",
+    "features": "Fonctionnalités",
+    "screenshots": "Captures d'écran",
+    "whatsNew": "Nouveautés",
+    "iconAlt": "Icône de {name}",
+    "shotAlt": "Capture d'écran de {name} : {caption}",
+    "shotAltNumbered": "Capture d'écran {n} de {name}"
+  },
+  "apps": {
+    "aestate": {
+      "description": "Un outil réseau léger, stable et facile à utiliser pour iPhone, iPad, Mac et Apple TV, conçu pour limiter la consommation de batterie.",
+      "features": [
+        "Proxy léger ne traitant que le trafic proxy afin de minimiser la consommation de batterie",
+        "Serveurs et abonnements : AnyTLS, VLESS, VMess, Trojan, Shadowsocks (REALITY / gRPC)",
+        "Mode amélioré : acheminement optionnel du trafic WebRTC (STUN/ICE) via le proxy",
+        "Partage de configuration entre appareils ou mise à disposition d'un proxy HTTP sur votre réseau local",
+        "Raccourcis et Siri pour la connexion, le mode global et le relais UDP — sur iPhone, iPad, Mac et Apple TV"
+      ],
+      "shots": ["", "", "", ""]
+    },
+    "nomedia": {
+      "description": "Supprimez les images et médias des pages Safari pour une lecture plus épurée, plus rapide et économe en données.",
+      "features": [
+        "Supprime les images et médias des pages web pour un contenu plus épuré",
+        "Économise vos données en ne chargeant pas les médias",
+        "Accélère la navigation"
+      ],
+      "shots": ["Concentration", "Contrôle par site", "Liste blanche Captcha", "Mode sombre"]
+    },
+    "web-copilot": {
+      "description": "Laissez l'IA prendre les commandes du navigateur : ouvrez, analysez et manipulez des pages web par simple dialogue.",
+      "features": [
+        "Résumez la page que vous lisez et posez des questions sur son contenu",
+        "Surlignez les réponses directement sur la page",
+        "Décrivez une tâche et regardez-la remplir des formulaires et cliquer sur la page, avec chaque étape affichée et un bouton Arrêter",
+        "Ouvrez, changez et organisez vos onglets et fenêtres depuis le chat",
+        "Mode clair et mode sombre sur iPhone, iPad et Mac, avec un guide intégré pour activer l'extension Safari"
+      ],
+      "shots": [
+        "Lisez moins. Sachez-en plus.",
+        "Interrogez la page. Les réponses s'illuminent.",
+        "Décrivez la tâche. Regardez-la s'exécuter.",
+        "Jour et nuit. Sur chaque page."
+      ]
+    },
+    "hello-hero": {
+      "description": "Discutez à travers le temps avec des figures historiques, des héros légendaires et des vedettes d'opéra.",
+      "features": [
+        "Prend en charge toutes les langues",
+        "Passez facilement d'un dialogue de personnage à un autre",
+        "Chat vocal : maintenez pour parler, lecture audio / synthèse vocale",
+        "Copiez le contenu des dialogues et consultez leur horodatage"
+      ],
+      "shots": ["Discutez avec un héros", "Maintenez pour parler, écoutez sa réponse", "Changez de héros", "Historique des discussions en mode sombre"]
+    },
+    "console-mini": {
+      "description": "Un mini-outil de développement web pour Safari sur macOS et iOS.",
+      "features": [
+        "Éléments : inspectez et modifiez l'arborescence DOM et les styles",
+        "Console : consultez les journaux, testez du code et inspectez les objets",
+        "Requêtes : visualisez chaque requête du site actuel avec tous ses détails",
+        "Stockage : consultez le Local Storage, le Session Storage et les cookies",
+        "Sources : parcourez les fichiers sources chargés et localisez les erreurs par fichier, ligne et colonne",
+        "Simulateur : prévisualisez les pages aux formats iPhone, iPad ou personnalisés",
+        "Configuration guidée de l'extension Safari sur iPhone, iPad et Mac"
+      ],
+      "shots": ["Console", "Réseau", "Éléments", "Sources (sombre)"]
+    },
+    "url-editor-portable": {
+      "description": "Consultez et modifiez facilement chaque partie d'une URL : protocole, hôte, port, chemin et paramètres.",
+      "features": [
+        "Consultez et modifiez les informations d'adresse",
+        "Consultez et modifiez les paramètres",
+        "Synchronisation en temps réel pendant la consultation et la modification",
+        "Enregistrez et retrouvez rapidement votre historique",
+        "Configuration guidée de l'extension Safari sur iPhone, iPad et Mac"
+      ],
+      "shots": ["", "", ""]
+    },
+    "json-tree": {
+      "description": "Un outil d'aperçu JSON en arborescence, léger et ultrarapide, sans aucune dépendance externe.",
+      "features": [
+        "Exportez des déclarations de types pour Java, TS, Go et plus encore",
+        "Repliez et dépliez instantanément les nœuds de l'arborescence",
+        "Code 100 % natif, zéro bibliothèque externe",
+        "Prend en charge les fichiers volumineux grâce au chargement différé"
+      ],
+      "shots": ["Arborescence", "Replier", "Copier", "Thèmes (sombre)"]
+    },
+    "cashier-desk": {
+      "description": "Une app rapide et conçue pour le hors ligne réunissant caisse (POS), borne de commande et file cuisine sur iPad et iPhone.",
+      "features": [
+        "Interface de caisse adaptative : prise de commande en écran partagé sur iPad et barre d'encaissement épurée sur iPhone",
+        "Modes Client et Commerçant avec verrouillage par Face ID ou code pour protéger les réglages d'administration",
+        "File cuisine en temps réel avec numéros de commande, validation des plats au toucher, notes rapides, modification et remboursement",
+        "Synchronisation locale multi-appareils à proximité : associez une caisse principale à des écrans cuisine ou des bornes de commande iPad",
+        "Impression de tickets thermiques 58 mm en Bluetooth (ESC/POS)",
+        "Cartes de menu illustrées en 4:3 avec catégories personnalisées, recherche, réorganisation par glisser-déposer, gestion des stocks en temps réel et studio photo culinaire IA",
+        "Registre des coûts, dépenses quotidiennes et bénéfice net avec graphiques de chiffre d'affaires et export CSV en un geste"
+      ],
+      "shots": [
+        "Touchez pour commander, encaissez vite",
+        "File cuisine en direct, synchronisée localement",
+        "Menu illustré et stock en temps réel",
+        "Graphiques de chiffre d'affaires et de bénéfices",
+        "Reçus enregistrés en mode sombre"
+      ]
+    }
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "description": "Nouvelles versions d'apps et mises à jour côté serveur pour les apps Prima Aestate, de la plus récente à la plus ancienne.",
+    "intro": "Dernières versions d'apps et mises à jour côté serveur pour l'ensemble des apps Prima Aestate. Les mises à jour serveur sont listées séparément des numéros de version de l'App Store.",
+    "loadMore": "Charger plus ({count} plus anciennes)"
+  },
+  "changelog": {
+    "serverUpdate": "Mise à jour serveur",
+    "initialRelease": "Version initiale.",
+    "olderUpdates": "Mises à jour précédentes ({count})",
+    "olderVersions": "Versions précédentes ({count})"
+  },
+  "feedback": {
+    "title": "Commentaires produit",
+    "aboutLabel": "À propos des commentaires",
+    "intro": "Veuillez décrire le problème en détail afin que nous puissions améliorer le produit. Merci !",
+    "publicPrefix": "Votre retour est publié sous forme de ticket",
+    "publicStrong": "public",
+    "publicMiddle": "sur",
+    "publicSuffix": ". Veuillez ne pas inclure d'informations personnelles. Nous assurerons le suivi dans le ticket — ajoutez-le à vos favoris ou consultez cette page pour suivre son statut.",
+    "preferEmail": "Vous préférez l'e-mail ?",
+    "writeTo": "Écrivez à",
+    "emailPrivate": ". Les e-mails sont privés — nous seuls les lisons.",
+    "application": "Application",
+    "chooseApplication": "Veuillez choisir une application",
+    "otherApp": "Autre",
+    "summary": "Résumé",
+    "summaryOptional": "Facultatif, une ligne",
+    "summaryPlaceholder": "ex. Les vidéos se lancent encore automatiquement sur certains sites",
+    "description": "Description",
+    "descriptionHint": "Étapes, messages d'erreur, version de l'app ; collez un lien vers une capture d'écran si vous en avez une…",
+    "descriptionPlaceholder": "Décrivez le problème",
+    "couldNotSubmit": "Envoi impossible",
+    "submit": "Envoyer le commentaire",
+    "submitting": "Envoi en cours…",
+    "verifying": "Vérification…",
+    "thanks": "Merci pour votre retour ! L'avancement du problème sera affiché ici :",
+    "submitAnother": "Envoyer un autre commentaire",
+    "history": "Historique de vos commentaires",
+    "colTitle": "Titre",
+    "colState": "Statut",
+    "colCreated": "Créé le",
+    "colUpdated": "Mis à jour le",
+    "stateOpen": "ouvert",
+    "stateClosed": "fermé",
+    "stateNotPlanned": "fermé (non prévu)",
+    "errors": {
+      "captchaTimeout": "La vérification anti-spam a expiré. Veuillez réessayer.",
+      "captchaFailed": "La vérification anti-spam a échoué. Veuillez réessayer ou nous envoyer un e-mail.",
+      "captchaLoad": "Impossible de charger la vérification anti-spam. Veuillez désactiver les bloqueurs de contenu pour cette page et recharger.",
+      "captchaSlow": "La vérification anti-spam prend trop de temps. Veuillez réessayer.",
+      "app": "Veuillez choisir une application.",
+      "descriptionShort": "Veuillez saisir au moins {min} caractères.",
+      "captcha": "La vérification anti-spam a échoué ou a expiré. Veuillez réessayer.",
+      "rate_limited": "Trop d'envois. Veuillez patienter une minute avant de réessayer.",
+      "descriptionRange": "La description doit contenir entre {min} et {max} caractères.",
+      "upstream": "Notre service de commentaires est temporairement indisponible. Veuillez réessayer plus tard ou écrire à support@primaaestate.cloud.",
+      "generic": "Une erreur est survenue (HTTP {status}). Veuillez réessayer.",
+      "network": "Erreur réseau. Veuillez vérifier votre connexion et réessayer."
+    }
+  }
+}

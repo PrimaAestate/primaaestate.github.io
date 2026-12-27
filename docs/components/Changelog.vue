@@ -1,18 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { changelogEntries, entryLabel, entryMeta, entryNotes, serverUpdatesForApp } from './changelog.js';
+import { changelogEntries, entryLabel, entryMeta, entryNotes } from './changelog.js';
+import { format } from '../i18n/locales.js';
 const props = defineProps<{
   items: { version: string; date: string; platforms: string[]; notes: string }[];
   serverItems?: { date: string; notes: string; version?: string }[];
-  sharedItems?: { date: string; notes: string; version?: string; apps?: string[]; extras?: Record<string, string> }[];
-  app?: string;
+  labels: { serverUpdate: string; initialRelease: string; olderUpdates: string; olderVersions: string };
   limit?: number;
 }>();
-const resolvedServerItems = computed(() =>
-  props.sharedItems && props.app
-    ? serverUpdatesForApp(props.sharedItems, props.app)
-    : (props.serverItems || []),
-);
+const resolvedServerItems = computed(() => props.serverItems || []);
 const entries = computed(() => changelogEntries(props.items, resolvedServerItems.value));
 const max = computed(() => props.limit ?? 10);
 const recent = computed(() => entries.value.slice(0, max.value));
@@ -22,14 +18,14 @@ const older = computed(() => entries.value.slice(max.value));
 <template>
   <div class="changelog">
     <div v-for="e in recent" :key="e.key" class="cl-entry">
-      <div class="cl-head"><strong>{{ entryLabel(e) }}</strong><span>{{ entryMeta(e) }}</span></div>
-      <div v-if="entryNotes(e)" class="cl-notes">{{ entryNotes(e) }}</div>
+      <div class="cl-head"><strong>{{ entryLabel(e, labels) }}</strong><span>{{ entryMeta(e) }}</span></div>
+      <div v-if="entryNotes(e, undefined, labels)" class="cl-notes">{{ entryNotes(e, undefined, labels) }}</div>
     </div>
     <details v-if="older.length" class="cl-older">
-      <summary>{{ resolvedServerItems.length ? 'Older updates' : 'Older versions' }} ({{ older.length }})</summary>
+      <summary>{{ format(resolvedServerItems.length ? labels.olderUpdates : labels.olderVersions, { count: older.length }) }}</summary>
       <div v-for="e in older" :key="e.key" class="cl-entry">
-        <div class="cl-head"><strong>{{ entryLabel(e) }}</strong><span>{{ entryMeta(e) }}</span></div>
-        <div v-if="entryNotes(e)" class="cl-notes">{{ entryNotes(e) }}</div>
+        <div class="cl-head"><strong>{{ entryLabel(e, labels) }}</strong><span>{{ entryMeta(e) }}</span></div>
+        <div v-if="entryNotes(e, undefined, labels)" class="cl-notes">{{ entryNotes(e, undefined, labels) }}</div>
       </div>
     </details>
   </div>

@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/changelogs docs/data/server-updates/shared.json
+          git add docs/data/changelogs docs/data/server-updates/shared.json docs/i18n
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           if [ "$EVENT_ACTION" = "server-release" ]; then
             LABEL="${VERSION:-$DATE}"

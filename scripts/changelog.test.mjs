@@ -9,6 +9,9 @@ import {
   changelogEntries, newestFirst, entryLabel, entryMeta, entryNotes,
   resolveServerNotes, serverUpdatesForApp, updatesFeed, entryNotesWithExtras, APP_NAMES,
 } from '../docs/components/changelog.js';
+import { LOCALES } from '../docs/i18n/locales.js';
+import { loadStrings, localizeRows, noteTranslator, noteKey } from '../docs/i18n/load.js';
+import { appRoutes } from '../docs/i18n/routes.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJSON = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const app = {version: '1.2.3', date: '2026-11-09', platforms: ['iOS', 'macOS'], notes: 'App release'};
@@ -53,6 +56,21 @@ test('shared extras are inserted before the last shared bullet', () => {
   const entry = {notes: '- Common one\n- Closing', extras: {'hello-hero': '- Voice only'}};
   assert.equal(resolveServerNotes(entry, 'hello-hero'), '- Common one\n- Voice only\n- Closing');
   assert.equal(resolveServerNotes(entry, 'web-copilot'), '- Common one\n- Closing');
+});
+test('sectioned extras render as their own separated section on app pages and /updates', () => {
+  const entry = {
+    apps: ['hello-hero', 'cashier-desk'],
+    notes: 'Performance\n\n- Faster checks.\n- Balances unchanged.',
+    extras: {'cashier-desk': 'Features\n\n- Dish photos.'},
+  };
+  assert.equal(
+    resolveServerNotes(entry, 'cashier-desk'),
+    'Performance\n\n- Faster checks.\n- Balances unchanged.\n\nFeatures\n\n- Dish photos.',
+  );
+  assert.equal(
+    entryNotesWithExtras(entry),
+    'Performance\n\n- Faster checks.\n- Balances unchanged.\n\nCashier Desk · Features\n\n- Dish photos.',
+  );
 });
 test('HH/WC app pages keep pre-migration Carbon and 11-10 wording after the shared-file move', () => {
   const shared = readJSON('docs/data/server-updates/shared.json');
@@ -210,22 +228,47 @@ test('app release upserts preserve separate server history without any dispatch 
   assert.deepEqual(fs.readFileSync(servicePath), before);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'docs/data/changelogs/hello-hero.json')))[0].version, '99.0.0');
 });
-test('all current website language/config and both existing renderers include the shared server path', () => {
-  const cfg = fs.readFileSync(path.join(root, 'docs/.vitepress/config.ts'), 'utf8');
-  assert.match(cfg, /lang: 'en-US'/); assert.doesNotMatch(cfg, /locales\s*:/);
-  for (const slug of ['hello-hero', 'web-copilot', 'cashier-desk']) {
-    const page = fs.readFileSync(path.join(root, `docs/apps/${slug}.md`), 'utf8');
-    assert.ok(page.includes(`../data/server-updates/shared.json`));
-    assert.ok(page.includes(':shared-items="sharedServerUpdates"'));
-    assert.ok(page.includes(`app="${slug}"`));
-    assert.ok(!page.includes(`server-updates/${slug}.json`));
+test('every website locale has complete strings and both existing renderers include the shared server path', () => {
+  const shape = v => Array.isArray(v) ? v.map(shape)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])]))
+    : (v.match(/\{\w+\}/g) || []).sort().join();
+  const english = loadStrings('en');
+  for (const {code} of LOCALES) {
+    assert.deepEqual(shape(loadStrings(code)), shape(english), code);
+    if (code === 'en') continue;
+    for (const page of ['PrivacyPolicy', 'TermsOfService']) assert.ok(fs.existsSync(path.join(root, `docs/${code}/${page}.md`)), `${code}/${page}`);
+  }
+  for (const {params} of appRoutes().filter(r => ['hello-hero', 'web-copilot', 'cashier-desk'].includes(r.params.app))) {
+    assert.ok(params.data.serverItems.length > 0, `${params.locale}/${params.app}`);
   }
   for (const component of ['Changelog.vue','Updates.vue']) {
     const source = fs.readFileSync(path.join(root, 'docs/components', component), 'utf8');
     assert.ok(source.includes('changelog.js'));
   }
-  assert.ok(fs.readFileSync(path.join(root, 'docs/components/Changelog.vue'), 'utf8').includes('serverUpdatesForApp'));
-  assert.ok(fs.readFileSync(path.join(root, 'docs/components/Updates.vue'), 'utf8').includes('updatesFeed'));
   assert.ok(!fs.existsSync(path.join(root, 'docs/data/server-updates/hello-hero.json')));
   assert.ok(!fs.existsSync(path.join(root, 'docs/data/server-updates/web-copilot.json')));
+});
+test('translated notes are keyed by the English text and fall back to it', () => {
+  const [row] = localizeRows([{notes: 'A', extras: {'hello-hero': 'B'}}], text => ({A: '甲'})[text] || text);
+  assert.equal(row.notes, '甲');
+  assert.equal(row.extras['hello-hero'], 'B');
+  assert.equal(noteTranslator('zh-cn')('Not translated yet'), 'Not translated yet');
+});
+test('release payload translations are stored for the site locales, except for Aestate', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-i18n-test-'));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  for (const rel of ['scripts/merge-changelog.py', 'scripts/fetch-changelogs.py', 'docs/data/changelogs/hello-hero.json', 'docs/data/changelogs/aestate.json', 'docs/i18n/zh-cn.json']) {
+    const dest = path.join(dir, rel); fs.mkdirSync(path.dirname(dest), {recursive:true}); fs.copyFileSync(path.join(root, rel), dest);
+  }
+  const payload = path.join(dir, 'fixture.json');
+  const store = path.join(dir, 'docs/i18n/notes/zh-cn.json');
+  const run = body => {
+    fs.writeFileSync(payload, JSON.stringify({version:'99.0.0', date:'2099-01-01', notes:'Fixes\n\n- Fixture', ...body}));
+    return spawnSync('python3', [path.join(dir, 'scripts/merge-changelog.py'), payload], {encoding:'utf8'});
+  };
+  assert.equal(run({slug:'aestate', i18n:{'zh-cn':'修复'}}).status, 0);
+  assert.ok(!fs.existsSync(store));
+  assert.equal(run({slug:'hello-hero', i18n:{'zh-cn':'修复'}}).status, 0);
+  assert.deepEqual(JSON.parse(fs.readFileSync(store, 'utf8')), {[noteKey('Fixes\n\n- Fixture')]: '修复'});
+  assert.notEqual(run({slug:'hello-hero', i18n:{'xx':'?'}}).status, 0);
 });

@@ -4,7 +4,7 @@
 Needs env ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (.p8 contents) and
 `pip install pyjwt cryptography requests`. Usage: python3 scripts/fetch-changelogs.py [slug ...]
 """
-import os, re, sys, json, time, textwrap
+import os, re, sys, json, time, textwrap, hashlib
 
 APPS = {
     "aestate": "6749141594", "nomedia": "6683300799", "web-copilot": "6755813748",
@@ -15,6 +15,25 @@ APPS = {
 NEUTRAL = {"aestate": re.compile(r"proxy|vpn|vless|vmess|shadowsocks|trojan|reality|xtls|xudp|anytls|grpc|socks|sni|clienthello|tunnel|udp|censor|bypass|protocol|subscription|(?<!dns )servers?\b(?! *(switch|change))|tls|relay|always on|transport", re.I)}
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "data", "changelogs")
 LIVE = ("READY_FOR_SALE", "REPLACED_WITH_NEW_VERSION", "READY_FOR_DISTRIBUTION")
+
+def save_translations(pairs):
+    """pairs: [(locale, english, translated)], stored under a hash of the English text."""
+    root = os.path.join(os.path.dirname(__file__), "..", "docs", "i18n")
+    by_locale = {}
+    for code, english, text in pairs:
+        if code == "en" or not re.fullmatch(r"[a-z]{2}(-[a-z]{2})?", code) or not os.path.exists(os.path.join(root, code + ".json")):
+            sys.exit(f"unknown locale: {code!r}")
+        text = str(text or "").replace("\r\n", "\n").strip()
+        if english and text:
+            by_locale.setdefault(code, {})[hashlib.sha1(english.encode()).hexdigest()[:10]] = text[:5000]
+    for code, entries in by_locale.items():
+        path = os.path.join(root, "notes", code + ".json")
+        data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+        data.update(entries)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1, ensure_ascii=False)
+            f.write("\n")
 
 def token():
     import jwt
