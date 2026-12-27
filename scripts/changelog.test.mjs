@@ -272,3 +272,84 @@ test('release payload translations are stored for the site locales, except for A
   assert.deepEqual(JSON.parse(fs.readFileSync(store, 'utf8')), {[noteKey('Fixes\n\n- Fixture')]: '修复'});
   assert.notEqual(run({slug:'hello-hero', i18n:{'xx':'?'}}).status, 0);
 });
+test('translate-notes script detects missing notes, validates outputs, and degrades safely under --best-effort', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-translate-test-'));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  for (const rel of [
+    'scripts/translate-notes.py', 'scripts/fetch-changelogs.py',
+    'docs/i18n/locales.js', 'docs/i18n/zh-cn.json', 'docs/i18n/ja.json',
+  ]) {
+    const dest = path.join(dir, rel); fs.mkdirSync(path.dirname(dest), {recursive:true}); fs.copyFileSync(path.join(root, rel), dest);
+  }
+  // Keep locales.js minimal (en + zh-cn + ja) in fixture so validation stays fast and focused.
+  fs.writeFileSync(path.join(dir, 'docs/i18n/locales.js'),
+    "export const LOCALES = [\n  { code: 'en', lang: 'en-US', label: 'English' },\n  { code: 'zh-cn', lang: 'zh-CN', label: '简体中文' },\n  { code: 'ja', lang: 'ja-JP', label: '日本語' },\n];\n");
+  fs.mkdirSync(path.join(dir, 'docs/data/changelogs'), {recursive:true});
+  fs.mkdirSync(path.join(dir, 'docs/data/server-updates'), {recursive:true});
+  const appNote = 'Fixes\n\n- Improved DNS caching.';
+  const srvNote = 'Features\n\n- Faster responses.';
+  const srvExtra = '- Voice rates unchanged.';
+  fs.writeFileSync(path.join(dir, 'docs/data/changelogs/aestate.json'), JSON.stringify([{version:'1.0.0', date:'2026-12-27', platforms:['iOS'], notes: appNote}]));
+  fs.writeFileSync(path.join(dir, 'docs/data/server-updates/shared.json'), JSON.stringify([{date:'2026-12-27', apps:['hello-hero'], notes: srvNote, extras: {'hello-hero': srvExtra}}]));
+
+  const script = path.join(dir, 'scripts/translate-notes.py');
+  const envNoKey = {...process.env, GEMINI_API_KEY: ''};
+
+  // --check --strict exits non-zero when notes are missing.
+  let r = spawnSync('python3', [script, '--check', '--strict'], {encoding:'utf8', env: envNoKey});
+  assert.notEqual(r.status, 0);
+  assert.match(r.stdout, new RegExp(noteKey(appNote)));
+  assert.match(r.stdout, new RegExp(noteKey(srvExtra)));
+
+  // --best-effort exits 0 with warning when GEMINI_API_KEY is missing.
+  r = spawnSync('python3', [script, '--best-effort'], {encoding:'utf8', env: envNoKey});
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stderr, /GEMINI_API_KEY is not set/);
+
+  // Validate mocked Gemini translation + rejection rules (bullet mismatch, Aestate terms, server internal terms).
+  const pyCheck = `
+import importlib.util, json, os, sys
+spec = importlib.util.spec_from_file_location("tn", ${JSON.stringify(script)})
+tn = importlib.util.module_from_spec(spec); spec.loader.exec_module(tn)
+fc = tn.load_fetch_module()
+assert tn.validate_translation("- Bullet", "Heading\\n\\n- Bullet", ["server:hello-hero"], fc)[1] is not None
+assert tn.validate_translation("Features\\n\\n- A", "- A", ["app:aestate"], fc)[1] is not None
+assert tn.validate_translation("Fixes\\n\\n- A", "修复\\n\\n- VPN 连接", ["app:aestate"], fc)[1] is not None
+assert tn.validate_translation("Features\\n\\n- A", "功能\\n\\n- SCF live2", ["server:shared"], fc)[1] is not None
+def fake_gemini(api_key, models, api_base, prompt, target_locales):
+    if "Improved DNS caching." in prompt:
+        return {"zh-cn": "修复\\n\\n- 优化 DNS 缓存。", "ja": "不具合の修正\\n\\n- DNSキャッシュを改善しました。"}, models[0]
+    if "Faster responses." in prompt:
+        return {"zh-cn": "功能\\n\\n- 响应更快。", "ja": "機能\\n\\n- 応答を高速化しました。"}, models[0]
+    return {"zh-cn": "- 语音费率不变。", "ja": "- 音声料金に変更はありません。"}, models[0]
+tn.call_gemini = fake_gemini
+os.environ["GEMINI_API_KEY"] = "test-key"
+sys.argv = ["translate-notes.py"]
+assert tn.main() == 0
+`;
+  r = spawnSync('python3', ['-c', pyCheck], {encoding:'utf8'});
+  assert.equal(r.status, 0, r.stderr);
+
+  const zh = JSON.parse(fs.readFileSync(path.join(dir, 'docs/i18n/notes/zh-cn.json'), 'utf8'));
+  const ja = JSON.parse(fs.readFileSync(path.join(dir, 'docs/i18n/notes/ja.json'), 'utf8'));
+  assert.equal(zh[noteKey(appNote)], '修复\n\n- 优化 DNS 缓存。');
+  assert.equal(ja[noteKey(srvExtra)], '- 音声料金に変更はありません。');
+
+  // Now --check --strict passes with 0 missing notes.
+  r = spawnSync('python3', [script, '--check', '--strict'], {encoding:'utf8', env: envNoKey});
+  assert.equal(r.status, 0, r.stderr);
+
+  // Neutralizer rewrites Aestate notes and fc.clean remains a hard regex safeguard.
+  const pyNeutral = `
+import importlib.util
+spec = importlib.util.spec_from_file_location("tn", ${JSON.stringify(script)})
+tn = importlib.util.module_from_spec(spec); spec.loader.exec_module(tn)
+fc = tn.load_fetch_module()
+tn.call_gemini = lambda *a, **kw: ({"notes": "Bug Fixes\\n\\n- Support IPv6 addresses.\\n- Fix VPN leak."}, "gemini-helium")
+rewritten = tn.neutralize_english("Bug Fixes\\n\\n- Support IPv6 proxy servers.", api_key="test-key")
+_, cleaned = fc.clean("aestate", "2.0.3 (2026-12-27)\\n" + rewritten)
+assert cleaned == "Bug Fixes\\n\\n- Support IPv6 addresses.", cleaned
+`;
+  r = spawnSync('python3', ['-c', pyNeutral], {encoding:'utf8'});
+  assert.equal(r.status, 0, r.stderr);
+});

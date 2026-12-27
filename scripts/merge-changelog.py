@@ -17,7 +17,17 @@ if not re.fullmatch(r"\d+(\.\d+)*", version): sys.exit(f"bad version: {version!r
 date = p.get("date") or datetime.date.today().isoformat()
 if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date): sys.exit(f"bad date: {date!r}")
 raw = str(p.get("notes") or "")[:5000]
-hdr_date, notes = fc.clean(slug, f"{version} ({date})\n" + raw if raw else "")
+clean_input = f"{version} ({date})\n" + raw if raw else ""
+if slug in fc.NEUTRAL and raw and fc.NEUTRAL[slug].search(raw) and os.environ.get("GEMINI_API_KEY", "").strip():
+    try:
+        tn_spec = importlib.util.spec_from_file_location("tn", os.path.join(here, "translate-notes.py"))
+        tn = importlib.util.module_from_spec(tn_spec); tn_spec.loader.exec_module(tn)
+        rewritten = tn.neutralize_english(raw)
+        if rewritten:
+            clean_input = f"{version} ({date})\n" + rewritten
+    except Exception as e:
+        print(f"warning: neutral rewrite failed ({e}), falling back to regex filter", file=sys.stderr)
+hdr_date, notes = fc.clean(slug, clean_input)
 path = os.path.join(here, "..", "docs", "data", "changelogs", slug + ".json")
 rows = json.load(open(path)) if os.path.exists(path) else []
 old = next((r for r in rows if r["version"] == version), None)

@@ -31,7 +31,9 @@ English is served from the root; `zh-cn`, `zh-tw`, `ja`, `ko`, `de`, `fr`, `es`,
 
 - **Page and UI text:** `docs/i18n/<code>.json`, same keys as `en.json` (checked by `npm test`). App features, descriptions and screenshot captions are here too. The home, app, updates and feedback pages are templates in `docs/[locale]/`; `rewrites` in the VitePress config maps `en/` to the root.
 - **Legal pages:** `docs/PrivacyPolicy.md` and `docs/TermsOfService.md` (authoritative), translated in `docs/<code>/`. Update every translation when the English text changes.
-- **Release notes:** `docs/i18n/notes/<code>.json`, keyed by the first 10 hex characters of the SHA-1 of the English note (or `extras` text). A new or edited note shows in English until translated. Release payloads may include translations: `"i18n": {"zh-cn": "..."}` for `app-release`, `"i18n": {"zh-cn": {"notes": "...", "extras": {"cashier-desk": "..."}}}` for `server-release`. App-release translations are ignored for Aestate, whose wording filter is English-only.
+- **Release notes:** `docs/i18n/notes/<code>.json`, keyed by the first 10 hex characters of the SHA-1 of the English note (or `extras` text). A new or edited note falls back to English until translated.
+  - **Automatic CI translation (Gemini):** `.github/workflows/app-release.yml` runs `scripts/translate-notes.py --best-effort` after English filtering (`merge-changelog.py` / `merge-server-update.py`), filling any missing locale hashes via the Gemini API (`GEMINI_API_KEY` secret; optional `GEMINI_MODEL` repo variable, default `gemini-helium,gemini-4-hydrogen`). For Aestate, when a release note hits the neutral-wording filter and `GEMINI_API_KEY` is set, `merge-changelog.py` first asks Gemini to rewrite the English note neutrally and then re-runs the regex filter as a hard safeguard before translating. You can also trigger `workflow_dispatch` on `App release changelog` to backfill any missing translations.
+  - **Optional payload translations:** release payloads may still include pre-translated `"i18n": {"zh-cn": "..."}` (`app-release`) or `"i18n": {"zh-cn": {"notes": "...", "extras": {"cashier-desk": "..."}}}` (`server-release`); any locales already present are skipped by `translate-notes.py`. App-release `i18n` payloads are ignored for Aestate so its English wording filter always runs first.
 - **New language:** add it to `locales.js`, then add `docs/i18n/<code>.json`, `docs/i18n/notes/<code>.json` and the two legal pages in `docs/<code>/`.
 
 ## Development
@@ -41,6 +43,8 @@ Built with [VitePress](https://vitepress.dev).
 ```sh
 npm i
 ./scripts/sync-assets.sh   # fetch orphan `assets` → docs/public/img + og-default.jpg
+npm test                   # changelog & i18n checks
+npm run i18n:missing       # list any untranslated release notes
 npm run docs:dev           # local preview
 npm run docs:build         # output: docs/.vitepress/dist
 ```
@@ -74,9 +78,9 @@ App pages and `/updates` read release history from `docs/data/changelogs/<slug>.
 
 **Automatic (on release):** each app repo has `.github/workflows/notify-site.yml`. Pushing a `v*` tag reads the
 version and en-US notes (`fastlane/i18n-release-notes.json`, falling back to `CHANGELOG.md`) and sends a
-`repository_dispatch` (`app-release`) to this repo with `{slug, version, date, notes}`.
-`.github/workflows/app-release.yml` here merges it (`scripts/merge-changelog.py`, upsert by version, Aestate wording
-filter), commits to `master`, then builds and deploys (a push made with `GITHUB_TOKEN` does not trigger `main.yml`).
+`repository_dispatch` (`app-release`) to this repo with `{slug, version, date, notes, i18n?}`.
+`.github/workflows/app-release.yml` here merges and filters the English note (`scripts/merge-changelog.py`, upsert by version, Aestate wording
+filter), translates any missing locales via Gemini (`scripts/translate-notes.py --best-effort`, requires secret `GEMINI_API_KEY`), runs `npm test`, commits `docs/data/changelogs` and `docs/i18n` to `master`, then builds and deploys (a push made with `GITHUB_TOKEN` does not trigger `main.yml`).
 App repos need secret `SITE_DISPATCH_TOKEN`: a fine-grained PAT, repository access *PrimaAestate/primaaestate.github.io* only, permission *Contents: Read and write*.
 
 Test locally:
@@ -101,7 +105,7 @@ The existing app-page changelog and `/updates` also render
 `docs/data/changelogs/`: App Store imports and `app-release` dispatches own the
 app files and must not overwrite service history.
 
-**Automatic (on service release):** `hello-hero-service` has `.github/workflows/notify-site.yml`. When a `v*` tag is pushed (or triggered via `workflow_dispatch`) and `release-notes.json` matches that release, it sends a `repository_dispatch` (`server-release`) to this repo with `{version, date, apps, notes, extras?}`. `.github/workflows/app-release.yml` merges it via `scripts/merge-server-update.py` (idempotent upsert by `version` or `date`, internal-term filter), runs `npm test`, commits `docs/data/server-updates/shared.json` to `master`, then builds and deploys.
+**Automatic (on service release):** `hello-hero-service` has `.github/workflows/notify-site.yml`. When a `v*` tag is pushed (or triggered via `workflow_dispatch`) and `release-notes.json` matches that release, it sends a `repository_dispatch` (`server-release`) to this repo with `{version, date, apps, notes, extras?, i18n?}`. `.github/workflows/app-release.yml` merges it via `scripts/merge-server-update.py` (idempotent upsert by `version` or `date`, internal-term filter), translates any missing locales via `scripts/translate-notes.py --best-effort`, runs `npm test`, commits `docs/data/server-updates/shared.json` and `docs/i18n` to `master`, then builds and deploys.
 
 Test locally:
 
@@ -116,11 +120,7 @@ and an `apps` list of slugs that should show the note (for example
 **verified server tag for that rollout**; it is never an App Store version.
 Until a matching server tag exists, omit it: the UI says **Server update**
 and shows the date. A stale latest tag or a package.json version is not
-evidence of a deployment version. Optional `extras.<slug>` text is appended
-for that app only, inserted before the last bullet of `notes` so a shared
-closing line stays last. `/updates` shows one row per shared entry and lists
-every affected app; each app page shows only rows that include that slug,
-with extras already merged.
+evidence of a deployment version. Optional `extras.<slug>` text is appended for that app only: bullet-only extras (starting with `- `) are inserted before the last bullet of `notes` so a shared closing line stays last, while sectioned extras (with their own heading such as `Features`) are appended as a separate section (labeled `<App> · <Heading>` on `/updates`). `/updates` shows one row per shared entry and lists every affected app; each app page shows only rows that include that slug, with extras already merged.
 
 ### Customer-visible service release checklist
 
