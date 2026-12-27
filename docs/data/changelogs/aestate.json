@@ -7,7 +7,7 @@
       "macOS",
       "tvOS"
     ],
-    "notes": "Stability and performance improvements."
+    "notes": "Bug Fixes\n\n- Support IPv6 addresses across manual entry, link import and export, latency tests, and connections.\n- Enable certificate verification by default for imported links and newly added custom configurations, while still allowing opt-out in settings for self-signed certificates.\n- Improve link import, export, and remote configuration updates: preserve encryption and connection options, handle special characters and base64 links, reject invalid ports or unsupported options, and report HTTP status errors when downloads fail.\n- Refine the custom configuration form and routing rule downloads: accept longer and internationalized domain names, validate ports from 1 to 65535, clean up unused fields when switching types, and reject invalid routing rule file names.\n- Apply Disable IPv6 changes immediately to active DNS connections, and improve stability when handling unusual DNS TTL values, malformed responses, connection reuse, and activity statistics storage."
   },
   {
     "version": "2.0.2",
