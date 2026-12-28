@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.6.1",
+    "date": "2026-12-28",
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "notes": "Improvements\n\n- Redesigned assistant replies with a cleaner bubble-free layout, refined slim scrollbars with a smooth fade above the input box, and contained chat scrolling so it no longer scrolls the underlying webpage.\n- Improved Page Agent speed and reliability with more compact context, immediate click-change detection, better heading and table indexing, and smoother multi-page and multi-tab handling.\n\nBug Fixes\n\n- Strengthened privacy and security by keeping password field values out of page snapshots and agent traces and tightening hidden-content filtering.\n- Fixed Safari popup hover flicker and improved button, checkbox, and option interaction feedback across light and dark webpages."
+  },
+  {
     "version": "1.5.0",
     "date": "2026-12-16",
     "platforms": [
