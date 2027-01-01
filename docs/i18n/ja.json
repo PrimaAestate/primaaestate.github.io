@@ -1,7 +1,7 @@
 {
   "site": {
     "description": "Prima Aestateは、Mac、iPhone、iPad、Safari向けの軽量なアプリを開発しています。",
-    "homeTitleTemplate": "Mac、iPhone、Safari向けの軽量アプリ",
+    "homeTitleTemplate": "Mac、iPhone、iPad、Safari向けの軽量アプリ",
     "homeDescription": "Prima Aestateは、Aestate、NoMedia、Web Copilot、Console Miniなど、Mac、iPhone、iPad、Safari向けの軽量なアプリを開発しています。"
   },
   "theme": {
@@ -25,8 +25,10 @@
   "home": {
     "tagline": "Mac、iPhone、iPad、Safari向けの軽量アプリ。",
     "appsHeading": "アプリ",
-    "ossPrefix": "オープンソースプロジェクトをお探しですか？こちら：",
-    "ossLink": "オープンソースプロジェクト"
+    "ossText": "オープンソースプロジェクトをお探しですか？{link}をご覧ください。",
+    "ossLink": "オープンソースプロジェクト",
+    "updatesHeading": "最近のアップデート",
+    "allUpdates": "すべて見る →"
   },
   "app": {
     "download": "App Storeからダウンロード",

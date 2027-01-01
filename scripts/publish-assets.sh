@@ -17,7 +17,10 @@ if [[ ! -f "$og" ]]; then
 fi
 
 wt="$(mktemp -d "${TMPDIR:-/tmp}/pa-publish-assets.XXXXXX")"
-cleanup() { git worktree remove --force "$wt" 2>/dev/null || rm -rf "$wt"; }
+cleanup() {
+  git worktree remove --force "$wt" 2>/dev/null || rm -rf "$wt"
+  git branch -D assets-new 2>/dev/null || true
+}
 trap cleanup EXIT
 
 git fetch origin master

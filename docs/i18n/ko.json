@@ -1,7 +1,7 @@
 {
   "site": {
     "description": "Prima Aestate는 Mac, iPhone, iPad 및 Safari용 가벼운 앱을 만듭니다.",
-    "homeTitleTemplate": "Mac, iPhone 및 Safari용 가벼운 앱",
+    "homeTitleTemplate": "Mac, iPhone, iPad 및 Safari용 가벼운 앱",
     "homeDescription": "Prima Aestate는 Aestate, NoMedia, Web Copilot, Console Mini 등 Mac, iPhone, iPad 및 Safari용 가벼운 앱을 만듭니다."
   },
   "theme": {
@@ -25,8 +25,10 @@
   "home": {
     "tagline": "Mac, iPhone, iPad 및 Safari용 가벼운 앱.",
     "appsHeading": "앱",
-    "ossPrefix": "오픈소스 프로젝트를 찾고 계신가요?",
-    "ossLink": "오픈소스 프로젝트 보기"
+    "ossText": "오픈소스 프로젝트를 찾고 계신가요? {link}.",
+    "ossLink": "오픈소스 프로젝트 보기",
+    "updatesHeading": "최근 업데이트",
+    "allUpdates": "전체 보기 →"
   },
   "app": {
     "download": "App Store에서 다운로드",

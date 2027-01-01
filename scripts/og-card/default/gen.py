@@ -4,7 +4,7 @@
 Centered typography on a near-black field (no app icons, no logo):
 
     Prima Aestate                                          Cormorant Garamond Light
-    Lightweight apps for Mac, iPhone and Safari            Inter Light
+    Lightweight apps for Mac, iPhone, iPad and Safari      Inter Light
     primaaestate.cloud                                     Inter Light
 
 Usage (from the repo root):
@@ -29,7 +29,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -41,7 +44,7 @@ W, H = 1200, 630
 SCALE = 2
 
 BRAND = "Prima Aestate"
-TAGLINE = "Lightweight apps for Mac, iPhone and Safari"
+TAGLINE = "Lightweight apps for Mac, iPhone, iPad and Safari"
 DOMAIN = "primaaestate.cloud"
 
 # Neutral near-black: soft center lift + vignette, no blue in the field.
@@ -55,7 +58,14 @@ JPEG_OPTS = dict(quality=95, optimize=True, progressive=True, subsampling=0)
 
 
 def find_chrome() -> str:
-    for c in (os.environ.get("CHROME"), "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+    for c in (
+        os.environ.get("CHROME"),
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ):
         if c and shutil.which(c):
             return shutil.which(c)
     sys.exit("Chrome/Chromium not found; set CHROME=/path/to/chrome")
@@ -164,20 +174,32 @@ def render(dest: Path) -> Path:
             check=True,
             capture_output=True,
         )
-        im = Image.open(png).convert("RGB")
-        target = (W * SCALE, H * SCALE)
-        if im.size != target:
-            im = im.crop((0, 0, min(im.width, target[0]), min(im.height, target[1])))
-            if im.size != target:
-                canvas = Image.new("RGB", target, (0, 0, 0))
-                canvas.paste(im, (0, 0))
-                im = canvas
-        im = im.resize((W, H), Image.Resampling.LANCZOS)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.suffix.lower() in {".jpg", ".jpeg"}:
-            im.save(dest, "JPEG", **JPEG_OPTS)
+        if Image is not None:
+            im = Image.open(png).convert("RGB")
+            target = (W * SCALE, H * SCALE)
+            if im.size != target:
+                im = im.crop((0, 0, min(im.width, target[0]), min(im.height, target[1])))
+                if im.size != target:
+                    canvas = Image.new("RGB", target, (0, 0, 0))
+                    canvas.paste(im, (0, 0))
+                    im = canvas
+            im = im.resize((W, H), Image.Resampling.LANCZOS)
+            if dest.suffix.lower() in {".jpg", ".jpeg"}:
+                im.save(dest, "JPEG", **JPEG_OPTS)
+            else:
+                im.save(dest, "PNG")
         else:
-            im.save(dest, "PNG")
+            sips = shutil.which("sips")
+            if not sips:
+                sys.exit("Pillow not installed and sips not found; install Pillow to render OG card")
+            cmd = [sips, "-z", str(H), str(W)]
+            if dest.suffix.lower() in {".jpg", ".jpeg"}:
+                cmd += ["-s", "format", "jpeg", "-s", "formatOptions", "95"]
+            else:
+                cmd += ["-s", "format", "png"]
+            cmd += [str(png), "--out", str(dest)]
+            subprocess.run(cmd, check=True, capture_output=True)
         return dest
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

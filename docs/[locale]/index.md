@@ -1,3 +1,7 @@
+---
+aside: false
+---
+
 <script setup>
 import { useData } from 'vitepress';
 import HomePage from '../components/HomePage.vue';

@@ -1,11 +1,11 @@
-import type { PageData } from 'vitepress';
+import type { HeadConfig, PageData } from 'vitepress';
 import { APP_NAMES } from '../components/changelog.js';
 import { LOCALES, localeOfPath, prefixOf } from '../i18n/locales.js';
 import { loadStrings } from '../i18n/load.js';
 
 export const SITE = 'https://www.primaaestate.cloud';
 // Bump this when replacing docs/public/og-default.jpg so crawlers refetch the card.
-const OG_DEFAULT = `${SITE}/og-default.jpg?v=20261113`;
+const OG_DEFAULT = `${SITE}/og-default.jpg?v=20270101`;
 
 // "zh-cn/apps/nomedia.md" -> "apps/nomedia"
 function pageOf(relativePath: string) {
@@ -27,7 +27,7 @@ export function pageMeta(pageData: PageData) {
   return { description: t.site.description };
 }
 
-export function headTags(pageData: PageData) {
+export function headTags(pageData: PageData): HeadConfig[] {
   if (pageData.isNotFound) return [];
   const locale = localeOfPath(pageData.relativePath);
   const page = pageOf(pageData.relativePath);
@@ -37,9 +37,9 @@ export function headTags(pageData: PageData) {
     ? `Prima Aestate | ${loadStrings(locale.code).site.homeTitleTemplate}`
     : `${pageData.title} | Prima Aestate`;
   const image = slug ? `${SITE}/img/apps/${slug}/og.jpg` : OG_DEFAULT;
-  return [
+  const tags: HeadConfig[] = [
     ['link', { rel: 'canonical', href: urlFor(locale.code) }],
-    ...LOCALES.map((l) => ['link', { rel: 'alternate', hreflang: l.lang, href: urlFor(l.code) }]),
+    ...LOCALES.map((l): HeadConfig => ['link', { rel: 'alternate', hreflang: l.lang, href: urlFor(l.code) }]),
     ['link', { rel: 'alternate', hreflang: 'x-default', href: urlFor('en') }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: locale.lang.replace('-', '_') }],
@@ -53,5 +53,37 @@ export function headTags(pageData: PageData) {
     ['meta', { name: 'twitter:title', content: title }],
     ['meta', { name: 'twitter:description', content: pageData.description }],
     ['meta', { name: 'twitter:image', content: image }],
-  ] as [string, Record<string, string>][];
+  ];
+  if (page === '') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          name: 'Prima Aestate',
+          url: SITE,
+          logo: `${SITE}/favicon.svg`,
+          email: 'support@primaaestate.cloud',
+          sameAs: [
+            'https://github.com/PrimaAestate',
+            'https://x.com/Bellis_Light',
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'Prima Aestate',
+          url: urlFor(locale.code),
+          description: pageData.description,
+          inLanguage: locale.lang,
+          publisher: {
+            '@type': 'Organization',
+            name: 'Prima Aestate',
+            url: SITE,
+          },
+        },
+      ],
+    };
+    tags.push(['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd).replace(/</g, '\\u003c')]);
+  }
+  return tags;
 }

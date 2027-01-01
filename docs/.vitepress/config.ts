@@ -10,18 +10,21 @@ const GA_ID = 'G-S66MPLRFJZ';
 function themeFor(code: string) {
   const t = loadStrings(code).theme;
   const prefix = prefixOf(code);
+  const footerLinks = [
+    `<a href="mailto:support@primaaestate.cloud">${t.contact}</a>`,
+    `<a href="${prefix}/Feedback">${t.feedback}</a>`,
+    `<a href="${prefix}/PrivacyPolicy">${t.privacy}</a>`,
+    `<a href="${prefix}/TermsOfService">${t.terms}</a>`,
+  ].join('<span class="footer-sep" aria-hidden="true">·</span>');
   return {
     nav: [
       { text: t.home, link: `${prefix}/` },
       { text: t.apps, items: APP_SLUGS.map((slug: string) => ({ text: APP_NAMES[slug], link: `${prefix}/apps/${slug}` })) },
       { text: t.updates, link: `${prefix}/updates` },
-      { text: t.contact, link: 'mailto:support@primaaestate.cloud' },
       { text: t.feedback, link: `${prefix}/Feedback` },
-      { text: t.privacy, link: `${prefix}/PrivacyPolicy` },
-      { text: t.terms, link: `${prefix}/TermsOfService` },
     ],
     footer: {
-      // message: 'Released under the MIT License.',
+      message: `<span class="footer-links">${footerLinks}</span>`,
       copyright: format(t.copyright, { year: new Date().getFullYear() }),
     },
     lastUpdatedText: t.lastUpdated,
@@ -53,6 +56,7 @@ export default defineConfig({
     ]),
   ),
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { property: 'og:site_name', content: 'Prima Aestate' }],
     ['meta', { name: 'twitter:site', content: '@Bellis_Light' }],
   ],

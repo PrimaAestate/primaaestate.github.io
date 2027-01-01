@@ -17,7 +17,7 @@ const shotAlt = (caption: string, i: number) =>
 <template>
   <div>
     <div class="app-hero">
-      <img class="app-icon" :src="`/img/apps/${slug}/icon.png`" :alt="format(data.t.iconAlt, { name })" />
+      <img class="app-icon" :src="`/img/apps/${slug}/icon.png`" :alt="format(data.t.iconAlt, { name })" width="120" height="120" decoding="async" />
       <div>
         <h1>{{ name }}</h1>
         <p class="app-pitch">{{ data.app.description }}</p>

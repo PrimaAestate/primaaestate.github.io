@@ -49,7 +49,7 @@ npm run docs:dev           # local preview
 npm run docs:build         # output: docs/.vitepress/dist
 ```
 
-`docs/public/img/` and `docs/public/og-default.jpg` are gitignored on `master`. After a fresh clone, run `./scripts/sync-assets.sh` (or keep local copies from a previous checkout) so `docs:dev` can serve page shots and OG cards. `docs/public/CNAME` and `logo.svg` stay on `master`.
+`docs/public/img/` and `docs/public/og-default.jpg` are gitignored on `master`. After a fresh clone, run `./scripts/sync-assets.sh` (or keep local copies from a previous checkout) so `docs:dev` can serve page shots and OG cards. `docs/public/CNAME`, `logo.svg` and `favicon.svg` stay on `master`.
 
 OG source screens under `scripts/og-card/screens/` are also gitignored (regenerable from each app's store screenshot script).
 

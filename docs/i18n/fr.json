@@ -1,7 +1,7 @@
 {
   "site": {
     "description": "Prima Aestate crée des apps légères pour Mac, iPhone, iPad et Safari.",
-    "homeTitleTemplate": "Apps légères pour Mac, iPhone et Safari",
+    "homeTitleTemplate": "Apps légères pour Mac, iPhone, iPad et Safari",
     "homeDescription": "Prima Aestate crée des apps légères pour Mac, iPhone, iPad et Safari, notamment Aestate, NoMedia, Web Copilot, Console Mini et bien plus encore."
   },
   "theme": {
@@ -25,8 +25,10 @@
   "home": {
     "tagline": "Des apps légères pour Mac, iPhone, iPad et Safari.",
     "appsHeading": "Apps",
-    "ossPrefix": "Vous cherchez nos projets open source ? Voir",
-    "ossLink": "Projets open source"
+    "ossText": "Vous cherchez nos projets open source ? Voir {link}.",
+    "ossLink": "Projets open source",
+    "updatesHeading": "Mises à jour récentes",
+    "allUpdates": "Tout voir →"
   },
   "app": {
     "download": "Télécharger dans l'App Store",
